@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grand Vista Hotel — Room Reservations & Front Desk</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #f8f6f2; --card: #ffffff; --line: #e5dfd5; --ink: #1c1917; --muted: #6c645a; --gold: #9a6b26; --ok: #15803d; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--ink); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; padding: 20px; }
+    .app { max-width: 1120px; margin: 0 auto; display: grid; gap: 18px; }
+    header {
+      background: #1c1917; color: #f8f6f2; border-radius: 16px; padding: 20px 24px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    header h1 { font-family: 'Playfair Display', serif; font-size: 1.65rem; letter-spacing: .01em; }
+    header span { color: #e2b86b; font-size: 0.8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 18px; align-items: start; }
+    .rooms { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+    .room {
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 15px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .room.picked { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(154,107,38,.18); }
+    .r-top { display: flex; justify-content: space-between; align-items: center; }
+    .r-num { font-weight: 800; font-size: 0.8rem; color: var(--muted); }
+    .r-st { font-size: 0.72rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
+    .st-Available { background: #dcfce7; color: #166534; }
+    .st-Occupied { background: #fee2e2; color: #991b1b; }
+    .r-price { font-size: 1.25rem; font-weight: 800; color: var(--gold); }
+    .r-price small { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
+    .r-btn { width: 100%; padding: 9px; border-radius: 9px; border: 1px solid var(--line); background: #faf7f2; font: inherit; font-weight: 700; cursor: pointer; }
+    .r-btn:hover:not(:disabled) { background: #1c1917; color: #fff; }
+    .r-btn:disabled { opacity: .45; cursor: not-allowed; }
+    .desk { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: grid; gap: 12px; }
+    .desk h2 { font-size: 1.1rem; }
+    label { font-size: 0.76rem; font-weight: 700; color: var(--muted); display: grid; gap: 4px; }
+    input, select { padding: 9px 11px; border: 1px solid var(--line); border-radius: 9px; font: inherit; font-size: 0.88rem; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .folio { background: #faf7f2; border: 1px solid var(--line); border-radius: 11px; padding: 12px; display: grid; gap: 5px; font-size: 0.85rem; }
+    .f-line { display: flex; justify-content: space-between; }
+    .f-line.big { font-size: 1.1rem; font-weight: 800; color: var(--gold); border-top: 1px solid var(--line); padding-top: 6px; margin-top: 3px; }
+    .book-btn { padding: 12px; border: 0; border-radius: 10px; background: var(--gold); color: #fff; font: inherit; font-weight: 800; cursor: pointer; }
+    .book-btn:disabled { opacity: .45; cursor: not-allowed; }
+    .res-list { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+    .res-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid #f2ede5; font-size: 0.85rem; }
+    .res-item:last-child { border-bottom: 0; }
+    .co-btn { padding: 5px 10px; border-radius: 7px; border: 1px solid var(--line); background: #fff; font: inherit; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
+    @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div>
+        <h1>Grand Vista Hotel</h1>
+        <span>Front-Desk Reservations &amp; Room Billing</span>
+      </div>
+      <div id="occBadge" style="font-weight:700;font-size:.9rem">4 / 6 Rooms Available</div>
+    </header>
+
+    <div class="grid">
+      <section class="rooms" id="roomsGrid"></section>
+
+      <aside class="desk">
+        <h2>New Guest Reservation</h2>
+        <div style="font-size:.86rem;color:#6c645a" id="pickedLabel">Select an available room on the left</div>
+        <form id="resForm" style="display:grid;gap:10px">
+          <label>Guest Full Name <input type="text" id="gName" required placeholder="e.g. Elena Ramirez" /></label>
+          <div class="row2">
+            <label>Nights <input type="number" id="gNights" value="2" min="1" max="30" required /></label>
+            <label>Guests <select id="gCount"><option>1 Guest</option><option selected>2 Guests</option><option>3 Guests</option><option>4 Guests</option></select></label>
+          </div>
+          <label>Add Breakfast Buffet (+$18 / night)
+            <select id="gBreak"><option value="0">Room Only</option><option value="18">Include Breakfast (+$18/night)</option></select>
+          </label>
+          <div class="folio">
+            <div class="f-line"><span>Room Subtotal</span><span id="fSub">$0.00</span></div>
+            <div class="f-line"><span>Hotel Occupancy Tax (11%)</span><span id="fTax">$0.00</span></div>
+            <div class="f-line big"><span>Total Folio</span><span id="fTot">$0.00</span></div>
+          </div>
+          <button type="submit" class="book-btn" id="bookBtn" disabled>Confirm Check-In &amp; Charge Folio</button>
+        </form>
+      </aside>
+    </div>
+
+    <section class="res-list">
+      <h2 style="font-size:1rem;margin-bottom:8px">Active Guest Folios</h2>
+      <div id="activeFolios"></div>
+    </section>
+  </div>
+
+  <script>
+    const rooms = [
+      { id: 101, tier: 'Standard Queen', rate: 119, beds: '1 Queen · City View', status: 'Available' },
+      { id: 102, tier: 'Deluxe King', rate: 159, beds: '1 King · Balcony', status: 'Available' },
+      { id: 201, tier: 'Double Queen Family', rate: 175, beds: '2 Queens · Pool View', status: 'Occupied', guest: 'Marcus Vance', nights: 3, total: 582.75 },
+      { id: 202, tier: 'Executive Suite', rate: 239, beds: '1 King + Lounge', status: 'Available' },
+      { id: 301, tier: 'Deluxe King', rate: 159, beds: '1 King · High Floor', status: 'Occupied', guest: 'Hannah Cho', nights: 2, total: 352.98 },
+      { id: 401, tier: 'Skyline Penthouse', rate: 349, beds: 'King + Terrace Spa', status: 'Available' },
+    ];
+    let pickedId = 102;
+
+    const roomsGrid = document.getElementById('roomsGrid');
+    const gNights = document.getElementById('gNights');
+    const gBreak = document.getElementById('gBreak');
+    const bookBtn = document.getElementById('bookBtn');
+
+    function render() {
+      const avail = rooms.filter((r) => r.status === 'Available').length;
+      document.getElementById('occBadge').textContent = `${avail} / ${rooms.length} Rooms Available`;
+
+      roomsGrid.innerHTML = rooms.map((r) => `
+        <article class="room ${r.id === pickedId ? 'picked' : ''}">
+          <div>
+            <div class="r-top"><span class="r-num">ROOM ${r.id}</span><span class="r-st st-${r.status}">${r.status}</span></div>
+            <h3 style="margin:6px 0 3px;font-size:1rem">${r.tier}</h3>
+            <p style="font-size:.78rem;color:#6c645a">${r.beds}</p>
+          </div>
+          <div>
+            <div class="r-price">$${r.rate} <small>/ night</small></div>
+            <button type="button" class="r-btn" style="margin-top:8px" data-pick="${r.id}" ${r.status !== 'Available' ? 'disabled' : ''}>
+              ${r.status === 'Occupied' ? 'Checked In' : r.id === pickedId ? 'Selected ✓' : 'Select Room'}
+            </button>
+          </div>
+        </article>`).join('');
+
+      const sel = rooms.find((r) => r.id === pickedId && r.status === 'Available');
+      const nights = Math.max(1, Number(gNights.value) || 1);
+      const brk = Number(gBreak.value) || 0;
+      if (sel) {
+        const sub = (sel.rate + brk) * nights;
+        const tax = sub * 0.11;
+        document.getElementById('pickedLabel').textContent = `Room ${sel.id} — ${sel.tier} ($${sel.rate}/night)`;
+        document.getElementById('fSub').textContent = `$${sub.toFixed(2)}`;
+        document.getElementById('fTax').textContent = `$${tax.toFixed(2)}`;
+        document.getElementById('fTot').textContent = `$${(sub + tax).toFixed(2)}`;
+        bookBtn.disabled = false;
+      } else {
+        document.getElementById('pickedLabel').textContent = 'Select an available room on the left';
+        document.getElementById('fSub').textContent = '$0.00';
+        document.getElementById('fTax').textContent = '$0.00';
+        document.getElementById('fTot').textContent = '$0.00';
+        bookBtn.disabled = true;
+      }
+
+      const occ = rooms.filter((r) => r.status === 'Occupied');
+      document.getElementById('activeFolios').innerHTML = occ.length ? occ.map((r) => `
+        <div class="res-item">
+          <div><strong>Room ${r.id} (${r.tier})</strong> — ${r.guest} · ${r.nights} night(s)</div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <strong style="color:#15803d">$${r.total.toFixed(2)} Paid</strong>
+            <button type="button" class="co-btn" data-out="${r.id}">Check Out</button>
+          </div>
+        </div>`).join('') : '<p style="color:#6c645a;font-size:.85rem">No occupied rooms right now.</p>';
+    }
+
+    roomsGrid.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-pick]');
+      if (b) { pickedId = Number(b.dataset.pick); render(); }
+    });
+    document.getElementById('activeFolios').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-out]');
+      if (!b) return;
+      const r = rooms.find((x) => x.id === Number(b.dataset.out));
+      r.status = 'Available';
+      delete r.guest;
+      pickedId = r.id;
+      render();
+    });
+    gNights.addEventListener('input', render);
+    gBreak.addEventListener('change', render);
+
+    document.getElementById('resForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const sel = rooms.find((r) => r.id === pickedId && r.status === 'Available');
+      if (!sel) return;
+      const nights = Math.max(1, Number(gNights.value) || 1);
+      const sub = (sel.rate + (Number(gBreak.value) || 0)) * nights;
+      sel.status = 'Occupied';
+      sel.guest = document.getElementById('gName').value.trim();
+      sel.nights = nights;
+      sel.total = sub * 1.11;
+      e.target.reset();
+      gNights.value = 2;
+      pickedId = rooms.find((r) => r.status === 'Available')?.id || null;
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

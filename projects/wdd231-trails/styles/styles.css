@@ -1,0 +1,939 @@
+/* ==========================================================================
+   TrailScout Virginia - Final Project Stylesheet
+   Author: Orlando Vivas
+   Course: WDD 231 - Web Frontend Development I (BYU-Idaho)
+   ========================================================================== */
+
+/* 1. Custom Properties & Typography */
+:root {
+    --color-primary: #1b4332;
+    --color-primary-dark: #0f291e;
+    --color-primary-light: #2d6a4f;
+    --color-accent: #b45309;
+    --color-accent-light: #f59e0b;
+    --color-bg: #f8faf8;
+    --color-surface: #ffffff;
+    --color-text-main: #1f2937;
+    --color-text-muted: #4b5563;
+    --color-border: #d1d5db;
+    --color-border-subtle: #e5e7eb;
+
+    --font-heading: 'Montserrat', 'Segoe UI', system-ui, sans-serif;
+    --font-body: 'Open Sans', 'Segoe UI', system-ui, sans-serif;
+
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 14px;
+}
+
+/* 2. Global Reset */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-body);
+    color: var(--color-text-main);
+    background-color: var(--color-bg);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-heading);
+    color: var(--color-primary-dark);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    color: var(--color-primary-light);
+    text-decoration: underline;
+    transition: color 0.2s ease;
+}
+
+a:hover, a:focus {
+    color: var(--color-accent);
+}
+
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+/* 3. Header & Navigation (Flexbox) */
+header {
+    background-color: var(--color-primary-dark);
+    color: #ffffff;
+    border-bottom: 3px solid var(--color-accent);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.logo-branding {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: #ffffff;
+}
+
+.site-logo-img {
+    height: 48px;
+    width: auto;
+}
+
+.nav-toggle {
+    display: block;
+    background: transparent;
+    border: 2px solid #ffffff;
+    color: #ffffff;
+    font-size: 1.5rem;
+    padding: 0.35rem 0.65rem;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+}
+
+.site-nav {
+    width: 100%;
+}
+
+.nav-menu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    margin-top: 0.75rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.nav-menu.open {
+    display: flex;
+}
+
+.nav-menu a {
+    display: block;
+    color: #f3f4f6;
+    padding: 0.75rem 1rem;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+}
+
+.nav-menu a:hover {
+    background-color: var(--color-primary-light);
+    color: #ffffff;
+}
+
+.nav-menu a.active {
+    background-color: #245840;
+    color: #ffffff;
+    border-left: 4px solid var(--color-accent-light);
+}
+
+/* 4. Main & Section Structures */
+main {
+    flex: 1 0 auto;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 1.5rem 1rem;
+}
+
+.page-title {
+    font-size: 2rem;
+    color: var(--color-primary-dark);
+    text-align: center;
+    margin: 0 0 0.5rem 0;
+    font-weight: 800;
+}
+
+.page-tagline {
+    font-size: 1.05rem;
+    color: var(--color-text-muted);
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 1.75rem auto;
+}
+
+/* Visitor Greeting Banner (Fixed AA Contrast: #ffffff on #133020 = 15.48:1) */
+.visitor-banner {
+    background-color: #133020;
+    color: #ffffff;
+    padding: 0.75rem 1.25rem;
+    border-radius: var(--radius-md);
+    margin-bottom: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.visitor-banner p, #visitor-greeting-message {
+    margin: 0;
+    color: #ffffff;
+    font-size: 0.95rem;
+}
+
+.btn-close-banner {
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 1.25rem;
+    cursor: pointer;
+    padding: 0 0.5rem;
+}
+
+/* Section Headings */
+section {
+    margin-bottom: 2.5rem;
+}
+
+section > h2 {
+    font-size: 1.55rem;
+    color: var(--color-primary-dark);
+    margin: 0 0 1rem 0;
+    border-bottom: 2px solid var(--color-border-subtle);
+    padding-bottom: 0.4rem;
+}
+
+.section-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.section-top-bar h2 {
+    margin: 0;
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+/* 5. Custom Button & Chip Styles (Replaced all Bootstrap-like classes) */
+.action-btn, .outline-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.6rem 1.2rem;
+    font-size: 0.92rem;
+    font-weight: 700;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+}
+
+.action-btn {
+    background-color: var(--color-primary);
+    color: #ffffff;
+}
+
+.action-btn:hover {
+    background-color: var(--color-primary-dark);
+    color: #ffffff;
+}
+
+.outline-btn {
+    background-color: #ffffff;
+    color: var(--color-primary-dark);
+    border: 2px solid var(--color-primary);
+}
+
+.outline-btn:hover {
+    background-color: var(--color-primary);
+    color: #ffffff;
+}
+
+/* Difficulty Chips (AA Contrast) */
+.chip {
+    display: inline-block;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border-radius: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.chip-easy {
+    background-color: #dcfce7;
+    color: #14532d;
+    border: 1px solid #86efac;
+}
+
+.chip-mod {
+    background-color: #fef3c7;
+    color: #78350f;
+    border: 1px solid #fde047;
+}
+
+.chip-stren {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+}
+
+/* 6. Hero Banner Component */
+.hero-wrapper {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background-color: var(--color-primary-dark);
+}
+
+.hero-img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(15, 41, 30, 0.4) 0%, rgba(15, 41, 30, 0.88) 100%);
+    display: flex;
+    align-items: flex-end;
+    padding: 2rem;
+    color: #ffffff;
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.hero-tag {
+    display: inline-block;
+    background-color: var(--color-accent);
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    margin-bottom: 0.6rem;
+}
+
+.hero-heading {
+    font-size: 2.1rem;
+    line-height: 1.2;
+    margin: 0 0 0.6rem 0;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.hero-desc {
+    font-size: 1.05rem;
+    margin: 0 0 1.25rem 0;
+    color: #f3f4f6;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+/* 7. Stats Grid & Safety Guide Layouts (CSS Grid) */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.stat-box {
+    background-color: var(--color-surface);
+    padding: 1.25rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border-subtle);
+    text-align: center;
+}
+
+.stat-number {
+    display: block;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--color-primary);
+}
+
+.stat-desc {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+}
+
+.guides-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+}
+
+.guide-panel {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    padding: 1.25rem;
+    border-radius: var(--radius-md);
+    border-left: 4px solid var(--color-primary);
+}
+
+.guide-panel h3 {
+    margin-top: 0;
+    font-size: 1.1rem;
+    color: var(--color-primary);
+}
+
+.guide-panel p {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    margin: 0;
+}
+
+/* 8. Trail Directory Controls & Items */
+.directory-controls {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+}
+
+.controls-row {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.search-field {
+    flex: 1;
+}
+
+.search-field label {
+    display: block;
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 0.35rem;
+    color: var(--color-primary-dark);
+}
+
+.search-field input {
+    width: 100%;
+    padding: 0.6rem 0.85rem;
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-size: 0.95rem;
+}
+
+.filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.filter-btn, .fav-toggle-btn {
+    background-color: #f3f4f6;
+    color: var(--color-text-main);
+    border: 1px solid var(--color-border);
+    padding: 0.35rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.filter-btn.active, .fav-toggle-btn.active {
+    background-color: var(--color-primary);
+    color: #ffffff;
+    border-color: var(--color-primary-dark);
+}
+
+.badge-counter {
+    background-color: var(--color-accent);
+    color: #ffffff;
+    padding: 0.1rem 0.45rem;
+    border-radius: 10px;
+    font-size: 0.75rem;
+}
+
+.controls-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--color-border-subtle);
+    padding-top: 0.75rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.trails-count-text {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    font-weight: 600;
+    margin: 0;
+}
+
+.view-btn {
+    background: transparent;
+    border: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    padding: 0.35rem 0.65rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.view-btn.active {
+    background-color: var(--color-primary);
+    color: #ffffff;
+}
+
+.directory-summary-strip {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.summary-pill {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 0.4rem 0.75rem;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+}
+
+.summary-pill strong {
+    color: var(--color-primary);
+}
+
+/* Trail Cards Grid / List */
+.trails-grid-view, .featured-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.trails-list-view {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.trail-panel {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease;
+}
+
+.trail-panel:hover {
+    transform: translateY(-3px);
+}
+
+.trail-image-wrap {
+    position: relative;
+    width: 100%;
+    height: 190px;
+    background-color: #f3f4f6;
+}
+
+.trail-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.trail-chip-badge {
+    position: absolute;
+    top: 0.65rem;
+    left: 0.65rem;
+}
+
+.btn-fav {
+    position: absolute;
+    top: 0.65rem;
+    right: 0.65rem;
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    border-radius: 50%;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.1rem;
+}
+
+.trail-details {
+    padding: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.trail-region {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    font-weight: 600;
+    margin: 0 0 0.2rem 0;
+}
+
+.trail-name {
+    font-size: 1.2rem;
+    color: var(--color-primary-dark);
+    margin: 0;
+    font-weight: 700;
+}
+
+.trail-metrics {
+    display: flex;
+    gap: 0.65rem;
+    font-size: 0.8rem;
+    background-color: #f9fafb;
+    padding: 0.35rem 0.5rem;
+    border-radius: var(--radius-sm);
+    margin: 0.65rem 0;
+    flex-wrap: wrap;
+}
+
+.trail-desc {
+    font-size: 0.88rem;
+    color: var(--color-text-muted);
+    margin: 0 0 1.25rem 0;
+    flex: 1;
+}
+
+.trail-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: auto;
+}
+
+.trail-actions .action-btn, .trail-actions .outline-btn {
+    flex: 1;
+    font-size: 0.88rem;
+    padding: 0.5rem 0.75rem;
+}
+
+/* List view desktop adaptations */
+@media (min-width: 641px) {
+    .trails-list-view .trail-panel {
+        flex-direction: row;
+    }
+    .trails-list-view .trail-image-wrap {
+        width: 220px;
+        height: auto;
+        flex-shrink: 0;
+    }
+}
+
+/* 9. Native Dialog (<dialog>) */
+dialog.trail-dialog {
+    border: none;
+    border-radius: var(--radius-lg);
+    max-width: 650px;
+    width: 90%;
+    padding: 0;
+    background-color: var(--color-surface);
+    color: var(--color-text-main);
+}
+
+dialog::backdrop {
+    background-color: rgba(15, 41, 30, 0.75);
+}
+
+.modal-dialog-inner {
+    padding: 1.75rem;
+    position: relative;
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+.modal-close-btn {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: #f3f4f6;
+    border: none;
+    font-size: 1.3rem;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.modal-header-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.modal-title {
+    font-size: 1.7rem;
+    color: var(--color-primary-dark);
+    margin: 0 0 1rem 0;
+}
+
+.modal-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+}
+
+.modal-stat-box {
+    background-color: #f9fafb;
+    border: 1px solid var(--color-border-subtle);
+    padding: 0.65rem 0.85rem;
+    border-radius: var(--radius-sm);
+}
+
+.modal-stat-box span {
+    display: block;
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.stat-val {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-primary-dark);
+}
+
+.modal-safety-note {
+    background-color: #fffbeb;
+    border-left: 4px solid #f59e0b;
+    padding: 0.75rem 1rem;
+    margin: 1rem 0;
+    font-size: 0.9rem;
+}
+
+.modal-safety-note strong {
+    color: #92400e;
+}
+
+.modal-safety-note p {
+    margin: 0;
+    color: #78350f;
+}
+
+/* 10. Planner Form & Confirmation Permit Layouts */
+.form-panel, .permit-panel, .attributions-panel {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    max-width: 820px;
+    margin: 0 auto;
+}
+
+fieldset {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+legend {
+    font-weight: 700;
+    color: var(--color-primary-dark);
+    padding: 0 0.5rem;
+}
+
+.form-field {
+    margin-bottom: 1.25rem;
+}
+
+.form-columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.92rem;
+    margin-bottom: 0.35rem;
+}
+
+input[type="text"], input[type="email"], input[type="tel"], input[type="date"], input[type="number"], select, textarea {
+    width: 100%;
+    padding: 0.65rem 0.85rem;
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-size: 0.95rem;
+    font-family: inherit;
+    color: var(--color-text-main);
+    background-color: #ffffff;
+}
+
+.choice-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.65rem;
+}
+
+.choice-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+.choice-label input {
+    margin: 0;
+    accent-color: var(--color-primary);
+}
+
+.permit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.permit-item {
+    background-color: #f9fafb;
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 0.75rem 1rem;
+}
+
+.gear-tag {
+    background-color: #dcfce7;
+    color: #14532d;
+    padding: 0.35rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: inline-block;
+    margin: 0.2rem;
+}
+
+.permit-notes {
+    background-color: #f9fafb;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-sm);
+    border-left: 3px solid var(--color-primary);
+}
+
+/* 11. Footer */
+footer {
+    background-color: var(--color-primary-dark);
+    color: #e5e7eb;
+    border-top: 3px solid var(--color-accent);
+    padding: 2rem 1rem;
+    margin-top: auto;
+    text-align: center;
+}
+
+.footer-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.footer-nav {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.footer-nav a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.footer-nav a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+.video-link-highlight {
+    background-color: var(--color-accent);
+    color: #ffffff;
+    padding: 0.35rem 0.85rem;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+.footer-meta {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    margin: 0;
+}
+
+/* 12. Responsive Breakpoint (768px+) */
+@media (min-width: 768px) {
+    .nav-toggle {
+        display: none;
+    }
+    .site-nav {
+        width: auto;
+    }
+    .nav-menu {
+        display: flex;
+        flex-direction: row;
+        gap: 0.5rem;
+        margin-top: 0;
+        border-top: none;
+    }
+    .nav-menu a {
+        padding: 0.5rem 0.85rem;
+    }
+    .nav-menu a.active {
+        border-left: none;
+        border-bottom: 3px solid var(--color-accent-light);
+    }
+    .controls-row {
+        flex-direction: row;
+        align-items: flex-end;
+    }
+}

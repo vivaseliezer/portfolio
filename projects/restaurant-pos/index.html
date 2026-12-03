@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sabor & Brasa — Restaurant Menu & Payment POS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #f6f3ed; --card: #ffffff; --line: #e4ddd2; --ink: #1a1816; --muted: #6b655c; --accent: #c2410c; --ok: #15803d; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--ink); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; min-height: 100vh; }
+    header {
+      background: #1a1816; color: #f6f3ed; padding: 15px 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .brand { font-family: 'Space Grotesk', sans-serif; font-size: 1.3rem; font-weight: 700; }
+    .brand span { color: #fb923c; }
+    .table-select { display: flex; align-items: center; gap: 8px; font-size: 0.84rem; }
+    .table-select select { background: #2d2926; color: #fff; border: 1px solid #47413c; padding: 6px 12px; border-radius: 8px; font: inherit; }
+    .layout { max-width: 1140px; margin: 0 auto; padding: 20px; display: grid; grid-template-columns: 1.5fr 1fr; gap: 20px; align-items: start; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .tab { background: var(--card); border: 1px solid var(--line); padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 0.84rem; cursor: pointer; }
+    .tab.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+    .dish {
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .dish-top { display: flex; justify-content: space-between; align-items: start; gap: 8px; }
+    .dish-ic { font-size: 1.9rem; }
+    .dish-price { font-weight: 800; color: var(--accent); font-size: 1rem; }
+    .dish h3 { font-size: 0.96rem; margin-bottom: 3px; }
+    .dish p { font-size: 0.78rem; color: var(--muted); line-height: 1.35; }
+    .add-btn { width: 100%; padding: 8px; border-radius: 9px; border: 1px solid var(--line); background: #faf7f2; font: inherit; font-weight: 700; cursor: pointer; }
+    .add-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .pos { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; position: sticky; top: 18px; }
+    .pos h2 { font-size: 1.1rem; margin-bottom: 4px; }
+    .pos-sub { color: var(--muted); font-size: 0.8rem; margin-bottom: 12px; }
+    .cart-list { display: grid; gap: 8px; max-height: 230px; overflow-y: auto; padding-right: 4px; margin-bottom: 12px; }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 10px; background: #faf7f2; border-radius: 10px; font-size: 0.84rem; }
+    .qty-ctrl { display: flex; align-items: center; gap: 6px; }
+    .qty-ctrl button { width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--line); background: #fff; font-weight: 800; cursor: pointer; }
+    .tip-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0; }
+    .tip-btn { padding: 6px; border-radius: 8px; border: 1px solid var(--line); background: #fff; font-weight: 700; font-size: 0.78rem; cursor: pointer; }
+    .tip-btn.on { background: #1a1816; color: #fff; border-color: #1a1816; }
+    .pay-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+    .pm-btn { padding: 8px; border-radius: 9px; border: 1px solid var(--line); background: #faf7f2; font-weight: 700; font-size: 0.82rem; cursor: pointer; }
+    .pm-btn.on { border-color: var(--accent); background: #fff7ed; color: var(--accent); }
+    .totals { border-top: 1px solid var(--line); padding-top: 10px; display: grid; gap: 5px; font-size: 0.86rem; }
+    .t-row { display: flex; justify-content: space-between; }
+    .t-row.big { font-size: 1.15rem; font-weight: 800; margin-top: 4px; color: var(--accent); }
+    .checkout-btn {
+      width: 100%; margin-top: 12px; padding: 12px; border: 0; border-radius: 10px;
+      background: var(--accent); color: #fff; font: inherit; font-weight: 800; cursor: pointer;
+    }
+    .checkout-btn:disabled { opacity: .45; cursor: not-allowed; }
+    .receipt { margin-top: 12px; padding: 12px; border-radius: 10px; background: #ecfdf5; border: 1px solid #86efac; color: #14532d; font-size: 0.82rem; line-height: 1.45; }
+    @media (max-width: 820px) { .layout { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Sabor <span>&amp; Brasa</span> · Kitchen &amp; Payment POS</div>
+    <div class="table-select">
+      <label for="tableSel">Active Table:</label>
+      <select id="tableSel">
+        <option>Table 1 — Patio</option><option>Table 2 — Window</option>
+        <option>Table 3 — Main Hall</option><option>Table 4 — VIP Booth</option>
+        <option>Takeout / Counter</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section>
+      <div class="tabs" id="catTabs"></div>
+      <div class="menu-grid" id="menuGrid"></div>
+    </section>
+
+    <aside class="pos">
+      <h2>Order Ticket</h2>
+      <p class="pos-sub" id="posTable">Table 1 — Patio · Open Check</p>
+      <div class="cart-list" id="cartList"></div>
+
+      <label style="font-size:0.76rem;color:#6b655c;font-weight:700">TIP GRATUITY</label>
+      <div class="tip-row" id="tipRow">
+        <button type="button" class="tip-btn" data-tip="0">0%</button>
+        <button type="button" class="tip-btn" data-tip="0.15">15%</button>
+        <button type="button" class="tip-btn on" data-tip="0.18">18%</button>
+        <button type="button" class="tip-btn" data-tip="0.20">20%</button>
+      </div>
+
+      <div class="pay-methods" id="payMethods">
+        <button type="button" class="pm-btn on" data-pm="Card (Tap / Chip)">💳 Card (Tap)</button>
+        <button type="button" class="pm-btn" data-pm="Cash">💵 Cash</button>
+      </div>
+
+      <div class="totals">
+        <div class="t-row"><span>Subtotal</span><span id="subVal">$0.00</span></div>
+        <div class="t-row"><span>VA Meals Tax (6%)</span><span id="taxVal">$0.00</span></div>
+        <div class="t-row"><span>Tip</span><span id="tipVal">$0.00</span></div>
+        <div class="t-row big"><span>Total to Pay</span><span id="totVal">$0.00</span></div>
+      </div>
+
+      <button type="button" class="checkout-btn" id="payBtn" disabled>Charge &amp; Print Receipt</button>
+      <div class="receipt" id="receiptBox" hidden></div>
+    </aside>
+  </main>
+
+  <script>
+    const MENU = [
+      { id: 1, cat: 'Starters', name: 'Guacamole & Warm Chips', price: 9.50, ic: '🥑', desc: 'Avocado, lime, cilantro, roasted jalapeno.' },
+      { id: 2, cat: 'Starters', name: 'Crispy Yuca & Chicharrón', price: 11.00, ic: '🍟', desc: 'Golden cassava with house curtido & salsa.' },
+      { id: 3, cat: 'Mains', name: 'Carne Asada Platter', price: 19.50, ic: '🥩', desc: 'Char-grilled steak, chimichurri, rice & plantains.' },
+      { id: 4, cat: 'Mains', name: 'Grilled Mahi-Mahi Tacos', price: 16.00, ic: '🌮', desc: 'Three corn tortillas, mango slaw & chipotle crema.' },
+      { id: 5, cat: 'Mains', name: 'Wood-Fired Pollo a la Brasa', price: 17.50, ic: '🍗', desc: 'Half citrus-marinated chicken with garlic herb sauce.' },
+      { id: 6, cat: 'Mains', name: 'Pupusas Revueltas (3pc)', price: 12.50, ic: '🫓', desc: 'Handmade masa stuffed with cheese, beans & pork.' },
+      { id: 7, cat: 'Drinks', name: 'Fresh Horchata de Morro', price: 4.50, ic: '🥛', desc: 'Chilled cinnamon-spiced traditional house drink.' },
+      { id: 8, cat: 'Drinks', name: 'Passionfruit Agua Fresca', price: 4.75, ic: '🍹', desc: 'Pressed maracuya with mint over crushed ice.' },
+      { id: 9, cat: 'Desserts', name: 'Tres Leches Cake', price: 7.50, ic: '🍰', desc: 'Sponge cake soaked in three milks & whipped cream.' },
+      { id: 10, cat: 'Desserts', name: 'Cinnamon Churros', price: 6.75, ic: '🥨', desc: 'Warm crispy churros with dark chocolate dip.' },
+    ];
+
+    let activeCat = 'All';
+    let tipRate = 0.18;
+    let payMethod = 'Card (Tap / Chip)';
+    const cart = new Map([[3, 1], [7, 1]]);
+
+    const catTabs = document.getElementById('catTabs');
+    const menuGrid = document.getElementById('menuGrid');
+    const cartList = document.getElementById('cartList');
+    const receiptBox = document.getElementById('receiptBox');
+    const tableSel = document.getElementById('tableSel');
+
+    function renderMenu() {
+      const cats = ['All', 'Starters', 'Mains', 'Drinks', 'Desserts'];
+      catTabs.innerHTML = cats.map((c) => `<button type="button" class="tab ${c === activeCat ? 'on' : ''}" data-cat="${c}">${c}</button>`).join('');
+      const list = activeCat === 'All' ? MENU : MENU.filter((m) => m.cat === activeCat);
+      menuGrid.innerHTML = list.map((m) => `
+        <article class="dish">
+          <div>
+            <div class="dish-top"><span class="dish-ic">${m.ic}</span><span class="dish-price">$${m.price.toFixed(2)}</span></div>
+            <h3>${m.name}</h3>
+            <p>${m.desc}</p>
+          </div>
+          <button type="button" class="add-btn" data-add="${m.id}">+ Add to Ticket</button>
+        </article>`).join('');
+    }
+
+    function renderCart() {
+      document.getElementById('posTable').textContent = `${tableSel.value} · Open Check`;
+      let sub = 0;
+      if (!cart.size) {
+        cartList.innerHTML = '<p style="color:#6b655c;font-size:.84rem;padding:10px 0">Tap any dish on the left to add to the order.</p>';
+      } else {
+        cartList.innerHTML = [...cart.entries()].map(([id, qty]) => {
+          const item = MENU.find((m) => m.id === id);
+          sub += item.price * qty;
+          return `<div class="cart-item">
+            <div><strong>${item.name}</strong><div style="color:#6b655c;font-size:.75rem">$${(item.price * qty).toFixed(2)}</div></div>
+            <div class="qty-ctrl">
+              <button type="button" data-dec="${id}">−</button>
+              <span>${qty}</span>
+              <button type="button" data-inc="${id}">+</button>
+            </div>
+          </div>`;
+        }).join('');
+      }
+      const tax = sub * 0.06;
+      const tip = sub * tipRate;
+      const tot = sub + tax + tip;
+      document.getElementById('subVal').textContent = `$${sub.toFixed(2)}`;
+      document.getElementById('taxVal').textContent = `$${tax.toFixed(2)}`;
+      document.getElementById('tipVal').textContent = `$${tip.toFixed(2)}`;
+      document.getElementById('totVal').textContent = `$${tot.toFixed(2)}`;
+      document.getElementById('payBtn').disabled = cart.size === 0;
+    }
+
+    catTabs.addEventListener('click', (e) => { const b = e.target.closest('[data-cat]'); if (b) { activeCat = b.dataset.cat; renderMenu(); } });
+    menuGrid.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-add]');
+      if (!b) return;
+      const id = Number(b.dataset.add);
+      cart.set(id, (cart.get(id) || 0) + 1);
+      receiptBox.hidden = true;
+      renderCart();
+    });
+    cartList.addEventListener('click', (e) => {
+      const inc = e.target.closest('[data-inc]'), dec = e.target.closest('[data-dec]');
+      if (inc) { const id = Number(inc.dataset.inc); cart.set(id, cart.get(id) + 1); }
+      if (dec) { const id = Number(dec.dataset.dec); const q = cart.get(id) - 1; q <= 0 ? cart.delete(id) : cart.set(id, q); }
+      renderCart();
+    });
+    document.getElementById('tipRow').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-tip]');
+      if (!b) return;
+      tipRate = Number(b.dataset.tip);
+      document.querySelectorAll('.tip-btn').forEach((x) => x.classList.remove('on'));
+      b.classList.add('on');
+      renderCart();
+    });
+    document.getElementById('payMethods').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-pm]');
+      if (!b) return;
+      payMethod = b.dataset.pm;
+      document.querySelectorAll('.pm-btn').forEach((x) => x.classList.remove('on'));
+      b.classList.add('on');
+    });
+    tableSel.addEventListener('change', renderCart);
+
+    document.getElementById('payBtn').addEventListener('click', () => {
+      const total = document.getElementById('totVal').textContent;
+      const ref = 'POS-' + Math.floor(10000 + Math.random() * 90000);
+      receiptBox.innerHTML = `<strong>Payment Approved · ${ref}</strong><br>${tableSel.value} · Method: ${payMethod}<br>Total Charged: <strong>${total}</strong> · Sent to Kitchen Display.`;
+      receiptBox.hidden = false;
+      cart.clear();
+      renderCart();
+    });
+
+    renderMenu();
+    renderCart();
+  </script>
+</body>
+</html>

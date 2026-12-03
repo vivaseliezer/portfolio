@@ -10,23 +10,32 @@
   const I18N = {
     en: {
       "a11y.skip": "Skip to content",
+      "nav.apps": "Android Apps",
       "nav.folders": "Folders",
       "nav.games": "Games",
       "nav.about": "About",
       "nav.contact": "Contact",
       "nav.resume": "Resume PDF",
+      "apps.eyebrow": "Android & Google Play",
+      "apps.title": "My 2 Android Games — Zero Ads & Auto-Save",
+      "apps.lead":
+        "Both games are packaged as signed Android Kotlin apps (.aab & .apk) for Google Play with offline play, automatic checkpoint saving, and zero advertisements. Test them right here in your browser or install the Android APK.",
+      "apps.openFolder": "Open android-apps/ Folder ↓",
       "hero.headline":
-        "I build desktop tools in Python, web apps in JavaScript, and browser games from scratch.",
+        "I build Android games, desktop tools in Python, web apps in JavaScript, and backend systems in C# & MySQL.",
       "hero.bio":
-        "I’m <strong>Orlando Vivas</strong> — a bilingual (English &amp; Spanish) software developer studying at <strong>BYU-Pathway Worldwide</strong>. Instead of only describing what I’ve learned, I organized my games, e-commerce storefront, websites, and Python apps into folders you can open and test right here.",
+        "I’m <strong>Orlando Vivas</strong> — a bilingual (English &amp; Spanish) software developer pursuing a <strong>B.S. in Software Development at Brigham Young University</strong>. Explore my 2 Android games for Google Play, 7 E-Commerce stores, and 53 projects across 7 interactive folders below.",
       "hero.browseFolders": "Browse Project Folders ↓",
       "hero.viewResume": "View Resume",
       "hero.copyEmail": "oralvivas122@gmail.com (copy)",
-      "folders.eyebrow": "Technology Folders",
-      "folders.title": "Organized by stack — open any folder",
+      "folders.eyebrow": "Interactive Folder Explorer",
+      "folders.title": "Real project folders — click any folder to open",
       "folders.lead":
-        "Every technology I work with has its own folder: JavaScript, Python, C#, MySQL, and HTML & CSS. Click a folder to open live demos or inspect source code.",
-      "folders.showAll": "View All Folders",
+        "Every technology lives in its own automatic folder: Android Apps, JavaScript, Python, C#, MySQL, and HTML & CSS. Open any folder or browse the live directory tree below to see exactly where each project lives.",
+      "folders.expandTree": "Expand All Folders",
+      "folders.collapseTree": "Collapse Tree",
+      "folders.treeTitle": "PORTFOLIO DIRECTORY",
+      "folders.showAll": "View All Projects",
       "folders.itemsSingular": "item",
       "folders.itemsPlural": "items",
       "games.playNow": "Open Live",
@@ -37,10 +46,10 @@
       "about.eyebrow": "Background",
       "about.title": "Learning by shipping real software",
       "about.p1":
-        "I’m currently studying Software Development through <strong>BYU-Pathway Worldwide</strong> while living in <strong>Springfield, Virginia</strong>. I learn fastest by building complete programs from scratch — debugging real problems, organizing code cleanly, and putting my work online where people can actually use it.",
+        "I’m currently pursuing a <strong>B.S. in Software Development at Brigham Young University</strong> while living in <strong>Alexandria, Virginia</strong>. I learn fastest by building complete programs from scratch — debugging real problems, organizing code cleanly, and putting my work online where people can actually use it.",
       "about.p2":
         "I speak both <strong>English and Spanish fluently</strong>, collaborate weekly in team coding activities using Git and GitHub, and I’m looking for my first role as a Junior Software Developer, Entry-Level Full-Stack/C#/.NET Developer, QA Tester, or Software Engineering Intern in Northern Virginia, DC, or remote.",
-      "about.eduDetail": "Software Development Program — Python, C#, JavaScript, HTML/CSS & MySQL",
+      "about.eduDetail": "B.S. in Software Development — Full-Stack, Android, C#, Python, JavaScript & MySQL",
       "about.locLabel": "Location",
       "about.langDetail": "Bilingual: English & Spanish",
       "skills.title": "Tools & Technologies I Use",
@@ -62,7 +71,7 @@
       "contact.formEmail": "Email address",
       "contact.formMessage": "Message",
       "contact.formSubmit": "Send Message",
-      "footer.note": "Hand-coded in Springfield, VA with plain HTML, CSS, and JavaScript.",
+      "footer.note": "Hand-coded in Alexandria, VA with plain HTML, CSS, and JavaScript.",
       "footer.top": "Back to top ↑",
       "modal.problem": "Problem",
       "modal.solution": "Approach",
@@ -74,23 +83,32 @@
     },
     es: {
       "a11y.skip": "Ir al contenido",
+      "nav.apps": "Apps Android",
       "nav.folders": "Carpetas",
       "nav.games": "Juegos",
       "nav.about": "Sobre mí",
       "nav.contact": "Contacto",
       "nav.resume": "CV en PDF",
+      "apps.eyebrow": "Android y Google Play",
+      "apps.title": "Mis 2 Juegos Android — Cero Anuncios y Guardado Automático",
+      "apps.lead":
+        "Ambos juegos están empaquetados y firmados como apps nativas Android (.aab y .apk) para Google Play, 100% offline, con guardado automático de partida y cero anuncios. Pruébalos aquí mismo en web o descarga el APK.",
+      "apps.openFolder": "Abrir carpeta android-apps/ ↓",
       "hero.headline":
-        "Creo aplicaciones de escritorio en Python, tiendas y herramientas web en JavaScript y juegos en navegador desde cero.",
+        "Creo juegos para Android, apps de escritorio en Python, herramientas web en JavaScript y sistemas en C# y MySQL.",
       "hero.bio":
-        "Soy <strong>Orlando Vivas</strong>, desarrollador de software bilingüe (Inglés y Español) estudiando en <strong>BYU-Pathway Worldwide</strong>. Organicé mis juegos, tienda e-commerce, sitios web y herramientas de Python en carpetas separadas para que puedas abrir y probar todo aquí mismo.",
+        "Soy <strong>Orlando Vivas</strong>, desarrollador de software bilingüe (Inglés y Español) cursando mi <strong>Bachelor (B.S.) en Software Development en Brigham Young University</strong>. Explora mis 2 apps Android para Google Play, 7 tiendas E-Commerce y 53 proyectos en 7 carpetas interactivas.",
       "hero.browseFolders": "Explorar Carpetas ↓",
       "hero.viewResume": "Ver Currículum",
       "hero.copyEmail": "oralvivas122@gmail.com (copiar)",
-      "folders.eyebrow": "Carpetas por Tecnología",
-      "folders.title": "Organizado por lenguaje — abre cualquier carpeta",
+      "folders.eyebrow": "Explorador Automático de Carpetas",
+      "folders.title": "Carpetas reales por tecnología — abre cualquiera",
       "folders.lead":
-        "Cada tecnología que manejo tiene su propia carpeta: JavaScript, Python, C#, MySQL y HTML & CSS. Abre cualquiera para probar demos en vivo o ver el código.",
-      "folders.showAll": "Ver Todas las Carpetas",
+        "Cada tecnología vive en su propia carpeta interactiva: Apps Android, JavaScript, Python, C#, MySQL y HTML & CSS. Abre cualquier carpeta o explora el árbol de archivos para ver dónde está cada proyecto.",
+      "folders.expandTree": "Abrir Todas las Carpetas",
+      "folders.collapseTree": "Contraer Árbol",
+      "folders.treeTitle": "DIRECTORIO DEL PORTAFOLIO",
+      "folders.showAll": "Ver Todos los Proyectos",
       "folders.itemsSingular": "proyecto",
       "folders.itemsPlural": "proyectos",
       "games.playNow": "Abrir en Vivo",
@@ -101,10 +119,10 @@
       "about.eyebrow": "Historia",
       "about.title": "Aprendiendo construyendo software real",
       "about.p1":
-        "Actualmente estudio Desarrollo de Software en <strong>BYU-Pathway Worldwide</strong> desde <strong>Springfield, Virginia</strong>. Aprendo mejor creando programas completos desde cero: depurando errores reales, organizando el código y publicándolo para que cualquiera lo use.",
+        "Actualmente curso mi <strong>Bachelor (B.S.) en Software Development en Brigham Young University</strong> desde <strong>Alexandria, Virginia</strong>. Aprendo mejor creando programas completos desde cero: depurando errores reales, organizando el código y publicándolo para que cualquiera lo use.",
       "about.p2":
         "Hablo <strong>inglés y español con fluidez</strong>, trabajo semanalmente en equipo con Git y GitHub, y busco mi primera oportunidad como Junior Software Developer, C#/.NET Developer, QA Tester o Intern en Northern Virginia, DC o remoto.",
-      "about.eduDetail": "Programa de Desarrollo de Software — Python, C#, JavaScript, HTML/CSS y MySQL",
+      "about.eduDetail": "Bachelor (B.S.) en Software Development — Full-Stack, Android, C#, Python, JavaScript y MySQL",
       "about.locLabel": "Ubicación",
       "about.langDetail": "Bilingüe: Inglés y Español",
       "skills.title": "Tecnologías y Herramientas",
@@ -126,7 +144,7 @@
       "contact.formEmail": "Correo electrónico",
       "contact.formMessage": "Mensaje",
       "contact.formSubmit": "Enviar Mensaje",
-      "footer.note": "Programado a mano en Springfield, VA con HTML, CSS y JavaScript puro.",
+      "footer.note": "Programado a mano en Alexandria, VA con HTML, CSS y JavaScript puro.",
       "footer.top": "Volver arriba ↑",
       "modal.problem": "Problema",
       "modal.solution": "Solución",
@@ -139,7 +157,8 @@
   };
 
   let currentLang = localStorage.getItem("portfolio-lang") || "en";
-  let activeFolder = "javascript"; // "javascript" | "python" | "csharp" | "mysql" | "html-css" | "all"
+  let activeFolder = "ecommerce"; // "android" | "ecommerce" | "javascript" | "python" | "csharp" | "mysql" | "html-css" | "all"
+  const openTreeFolders = new Set(["android", "ecommerce", "javascript"]);
   let activeShowcaseIdx = 0;
   let activeModalItem = null;
   let activeLiveItem = null;
@@ -240,7 +259,71 @@
     });
   }
 
-  // Render 4 Interactive Category Folders
+  // Render Android & Google Play Mobile Apps Showcase
+  function renderMobileApps() {
+    const grid = document.getElementById("mobile-apps-grid");
+    if (!grid) return;
+    const apps = cfg.mobileApps || [];
+
+    grid.innerHTML = apps
+      .map((app) => {
+        const copy = app[currentLang] || app.en;
+        const badges = (copy.highlights || [])
+          .map((h) => `<span class="chip">${escapeHtml(h)}</span>`)
+          .join("");
+        return `
+          <article class="app-showcase-card">
+            <div class="app-card-top">
+              <img src="${escapeAttr(app.icon)}" alt="${escapeAttr(copy.title)} icon" class="app-icon-img" loading="lazy" />
+              <div class="app-card-meta">
+                <span class="app-play-badge">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                  ${escapeHtml(copy.badge)} · ${escapeHtml(app.version)}
+                </span>
+                <h3>${escapeHtml(copy.title)}</h3>
+                <p class="app-tagline">${escapeHtml(copy.tagline)}</p>
+                <span class="app-pkg-code">${escapeHtml(app.packageId)}</span>
+              </div>
+            </div>
+            <p class="app-desc">${escapeHtml(copy.desc)}</p>
+            <div class="tag-row">${badges}</div>
+            <div class="app-actions">
+              <button type="button" class="btn btn-sm btn-accent" data-app-play="${escapeAttr(app.itemId)}">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                ${escapeHtml(copy.playBtn)}
+              </button>
+              <a href="${escapeAttr(app.apkUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-solid">
+                ${escapeHtml(copy.apkBtn)} &nearr;
+              </a>
+              <a href="${escapeAttr(app.privacyUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
+                ${escapeHtml(copy.privacyBtn)}
+              </a>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+
+    grid.querySelectorAll("[data-app-play]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const item = (cfg.items || []).find((x) => x.id === btn.getAttribute("data-app-play"));
+        if (item) openLiveModal(item);
+      });
+    });
+  }
+
+  const jumpAndroidBtn = document.getElementById("jump-android-folder-btn");
+  if (jumpAndroidBtn) {
+    jumpAndroidBtn.addEventListener("click", () => {
+      activeFolder = "android";
+      openTreeFolders.add("android");
+      renderFolders();
+      renderFolderTree();
+      renderFolderItems();
+    });
+  }
+
+  // Render 6 Real Tabbed Visual Category Folders
   function renderFolders() {
     const wrap = document.getElementById("folders-grid");
     const allBtn = document.getElementById("show-all-folders-btn");
@@ -249,6 +332,9 @@
     if (allBtn) {
       allBtn.classList.toggle("active", activeFolder === "all");
     }
+
+    const closedSvg = `<svg class="folder-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>`;
+    const openSvg = `<svg class="folder-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 6a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2v1H6a2 2 0 0 0-1.9 1.37L2 18V6z"></path><path d="M4.1 11.37A2 2 0 0 1 6 10h16l-2.1 8.43A2 2 0 0 1 17.96 20H4a2 2 0 0 1-1.9-2.63z"></path></svg>`;
 
     wrap.innerHTML = (cfg.folders || [])
       .map((folder) => {
@@ -264,9 +350,7 @@
             data-folder-id="${escapeAttr(folder.id)}"
           >
             <div class="folder-card-top">
-              <svg class="folder-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
-              </svg>
+              ${isActive ? openSvg : closedSvg}
               <span class="folder-count-pill">${count}</span>
             </div>
             <span class="folder-path-tag">${escapeHtml(folder.path)}</span>
@@ -280,9 +364,117 @@
     wrap.querySelectorAll("[data-folder-id]").forEach((btn) => {
       btn.addEventListener("click", () => {
         activeFolder = btn.getAttribute("data-folder-id");
+        openTreeFolders.add(activeFolder);
         renderFolders();
+        renderFolderTree();
         renderFolderItems();
       });
+    });
+  }
+
+  // Render Automatic Interactive Folder Directory Tree
+  function itemBadgeLabel(item) {
+    if (item.folder === "android") return "APK";
+    if (item.folder === "ecommerce") return "SHOP";
+    if (item.kind === "live") return "LIVE";
+    if (item.folder === "python") return ".PY";
+    if (item.folder === "csharp") return ".CS";
+    if (item.folder === "mysql") return ".SQL";
+    return "WEB";
+  }
+
+  function renderFolderTree() {
+    const tree = document.getElementById("explorer-tree");
+    const totalBadge = document.getElementById("tree-total-badge");
+    const toggleBtn = document.getElementById("toggle-all-tree-btn");
+    if (!tree) return;
+
+    const allItems = cfg.items || [];
+    const allFolders = cfg.folders || [];
+    if (totalBadge) totalBadge.textContent = String(allItems.length);
+
+    if (toggleBtn) {
+      const allOpen = allFolders.every((f) => openTreeFolders.has(f.id));
+      toggleBtn.textContent = allOpen ? t("folders.collapseTree") : t("folders.expandTree");
+      toggleBtn.classList.toggle("active", allOpen);
+    }
+
+    tree.innerHTML = allFolders
+      .map((folder) => {
+        const folderItems = allItems.filter((i) => i.folder === folder.id);
+        const isOpen = openTreeFolders.has(folder.id);
+        const isActive = activeFolder === folder.id;
+        const filesHtml = folderItems
+          .map((item) => {
+            const copy = item[currentLang] || item.en;
+            return `
+              <button type="button" class="tree-file-btn" data-tree-item="${escapeAttr(item.id)}" data-tree-folder="${escapeAttr(folder.id)}" title="${escapeAttr(copy.title)}">
+                <span class="tree-file-label">${escapeHtml(copy.title)}</span>
+                <span class="tree-file-badge">${escapeHtml(itemBadgeLabel(item))}</span>
+              </button>
+            `;
+          })
+          .join("");
+
+        return `
+          <div class="tree-folder ${isOpen ? "is-open" : ""} ${isActive ? "is-active" : ""}">
+            <button type="button" class="tree-folder-btn" data-tree-toggle="${escapeAttr(folder.id)}" aria-expanded="${isOpen}">
+              <span class="tree-chevron" aria-hidden="true">&#9656;</span>
+              <span class="tree-folder-name">${escapeHtml(folder.path)}</span>
+              <span class="tree-folder-count">${folderItems.length}</span>
+            </button>
+            <div class="tree-files">${filesHtml}</div>
+          </div>
+        `;
+      })
+      .join("");
+
+    tree.querySelectorAll("[data-tree-toggle]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const fid = btn.getAttribute("data-tree-toggle");
+        if (activeFolder === fid && openTreeFolders.has(fid)) {
+          openTreeFolders.delete(fid);
+        } else {
+          openTreeFolders.add(fid);
+          activeFolder = fid;
+        }
+        renderFolders();
+        renderFolderTree();
+        renderFolderItems();
+      });
+    });
+
+    tree.querySelectorAll("[data-tree-item]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const itemId = btn.getAttribute("data-tree-item");
+        const fid = btn.getAttribute("data-tree-folder");
+        activeFolder = fid;
+        openTreeFolders.add(fid);
+        renderFolders();
+        renderFolderTree();
+        renderFolderItems();
+        const card = document.querySelector(`[data-card-id="${CSS.escape(itemId)}"]`);
+        if (card) {
+          card.scrollIntoView({ behavior: "smooth", block: "center" });
+          card.classList.add("flash-highlight");
+          setTimeout(() => card.classList.remove("flash-highlight"), 1600);
+        }
+      });
+    });
+  }
+
+  const toggleAllTreeBtn = document.getElementById("toggle-all-tree-btn");
+  if (toggleAllTreeBtn) {
+    toggleAllTreeBtn.addEventListener("click", () => {
+      const allFolders = cfg.folders || [];
+      const allOpen = allFolders.every((f) => openTreeFolders.has(f.id));
+      if (allOpen) {
+        openTreeFolders.clear();
+        if (activeFolder !== "all") openTreeFolders.add(activeFolder);
+      } else {
+        allFolders.forEach((f) => openTreeFolders.add(f.id));
+      }
+      renderFolderTree();
     });
   }
 
@@ -290,7 +482,9 @@
   if (allFoldersBtn) {
     allFoldersBtn.addEventListener("click", () => {
       activeFolder = "all";
+      (cfg.folders || []).forEach((f) => openTreeFolders.add(f.id));
       renderFolders();
+      renderFolderTree();
       renderFolderItems();
     });
   }
@@ -357,7 +551,7 @@
           : `data-open-notes="${escapeAttr(item.id)}"`;
 
         return `
-          <article class="game-card">
+          <article class="game-card" data-card-id="${escapeAttr(item.id)}">
             <div class="game-cover" ${coverActionAttr} role="button" tabindex="0" aria-label="${escapeAttr(copy.title)}">
               <img src="${escapeAttr(item.image)}" alt="${escapeAttr(copy.title)} preview" loading="lazy" />
               ${coverPill}
@@ -579,7 +773,9 @@
     document.getElementById("about-location").textContent = cfg.location[currentLang];
 
     renderShowcase();
+    renderMobileApps();
     renderFolders();
+    renderFolderTree();
     renderFolderItems();
     if (activeModalItem) populateNotesModal(activeModalItem);
     if (activeLiveItem) updateLiveModalLabels(activeLiveItem);

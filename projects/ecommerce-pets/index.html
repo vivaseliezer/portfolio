@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PawCraft Supply — Premium Pet Care & Nutrition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fffbf5;
+      --surface: #ffffff;
+      --surface-2: #f4ede1;
+      --ink: #182423;
+      --muted: #526663;
+      --border: #e1d9c9;
+      --accent: #0f766e;
+      --accent-ink: #ffffff;
+      --hero-bg: #132a28;
+      --hero-ink: #f7fbfa;
+      --font-head: 'Space Grotesk', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    button, input, select { font-family: inherit; }
+    .container { max-width: 1220px; margin: 0 auto; padding: 0 22px; }
+
+    /* Top Promo Bar */
+    .promo-strip {
+      background: var(--accent);
+      color: var(--accent-ink);
+      text-align: center;
+      padding: 8px 16px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+    .promo-strip code {
+      font-family: 'IBM Plex Mono', monospace;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: rgba(0,0,0,0.16);
+      margin: 0 3px;
+    }
+
+    /* Sticky Header */
+    .store-header {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      height: 68px;
+    }
+    .brand-lockup { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+    .brand-dot { width: 12px; height: 12px; border-radius: 3px; background: var(--accent); }
+    .brand-name { font-family: var(--font-head); font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 0.76rem; color: var(--muted); display: block; }
+    .search-wrap { flex: 1; max-width: 420px; position: relative; }
+    .search-input {
+      width: 100%; padding: 10px 14px 10px 38px;
+      border-radius: 99px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--ink); font-size: 0.88rem;
+      outline: none; transition: border-color 0.2s;
+    }
+    .search-input:focus { border-color: var(--accent); }
+    .search-icon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .icon-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 9px 14px; border-radius: 99px;
+      border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--ink); font-size: 0.84rem; font-weight: 600; cursor: pointer;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .icon-pill:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .icon-pill.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    .count-badge {
+      font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; font-weight: 700;
+      padding: 1px 7px; border-radius: 99px; background: rgba(0,0,0,0.18);
+    }
+
+    /* Editorial Hero Banner */
+    .hero {
+      background: var(--hero-bg);
+      color: var(--hero-ink);
+      padding: 46px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 32px; align-items: center; }
+    .hero-eyebrow {
+      font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; font-weight: 600;
+      letter-spacing: 0.12em; color: var(--accent); margin-bottom: 10px;
+    }
+    .hero h1 { font-family: var(--font-head); font-size: clamp(1.85rem, 3.6vw, 2.75rem); line-height: 1.12; margin-bottom: 14px; }
+    .hero p { font-size: 0.98rem; opacity: 0.82; max-width: 56ch; margin-bottom: 22px; }
+    .hero-stats { display: flex; flex-wrap: wrap; gap: 22px; font-family: 'IBM Plex Mono', monospace; font-size: 0.76rem; opacity: 0.85; }
+    .hero-preview-strip {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+    }
+    .hero-mini {
+      border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,0.14);
+      aspect-ratio: 1 / 1; background: var(--surface);
+    }
+    .hero-mini img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 14px; padding: 26px 0 18px;
+    }
+    .cat-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cat-btn {
+      padding: 8px 16px; border-radius: 99px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); font-size: 0.84rem; font-weight: 600;
+      text-transform: capitalize; cursor: pointer; transition: all 0.2s;
+    }
+    .cat-btn:hover { border-color: var(--ink); color: var(--ink); }
+    .cat-btn.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    .sort-wrap { display: flex; align-items: center; gap: 10px; font-size: 0.84rem; color: var(--muted); }
+    .sort-select {
+      padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--ink); font-size: 0.84rem; font-weight: 600; cursor: pointer;
+    }
+
+    /* Product Grid */
+    .products-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding-bottom: 64px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      overflow: hidden; display: flex; flex-direction: column;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 14px 32px rgba(0,0,0,0.1); }
+    .card-media {
+      position: relative; aspect-ratio: 1 / 1; background: var(--surface-2); overflow: hidden; cursor: pointer;
+    }
+    .card-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
+    .card:hover .card-media img { transform: scale(1.05); }
+    .card-badge {
+      position: absolute; top: 11px; left: 11px;
+      padding: 4px 10px; border-radius: 99px;
+      background: var(--hero-bg); color: var(--hero-ink);
+      font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem; font-weight: 600;
+    }
+    .wish-btn {
+      position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+      display: grid; place-items: center; cursor: pointer; font-size: 1rem; transition: all 0.2s;
+    }
+    .wish-btn.liked { color: #e11d48; border-color: #e11d48; transform: scale(1.06); }
+    .quick-pill {
+      position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%) translateY(8px);
+      opacity: 0; padding: 6px 13px; border-radius: 99px;
+      background: rgba(15,15,15,0.85); color: #fff; font-size: 0.75rem; font-weight: 600;
+      border: 0; cursor: pointer; transition: all 0.2s;
+    }
+    .card:hover .quick-pill { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .card-body { padding: 15px 16px 16px; display: flex; flex-direction: column; flex: 1; gap: 8px; }
+    .card-meta-row { display: flex; align-items: center; justify-content: space-between; font-size: 0.72rem; }
+    .card-cat { font-family: 'IBM Plex Mono', monospace; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+    .card-rating { color: var(--muted); font-weight: 600; }
+    .card-rating span { color: #f59e0b; }
+    .card-title { font-family: var(--font-head); font-size: 1rem; font-weight: 700; line-height: 1.25; cursor: pointer; }
+    .card-desc { font-size: 0.81rem; color: var(--muted); line-height: 1.45; }
+    .variant-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px; }
+    .var-chip {
+      padding: 3px 8px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--muted); font-size: 0.7rem; font-weight: 600; cursor: pointer;
+    }
+    .var-chip.active { border-color: var(--accent); color: var(--ink); background: var(--surface); box-shadow: inset 0 0 0 1px var(--accent); }
+    .card-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border); }
+    .price { font-family: 'IBM Plex Mono', monospace; font-size: 1.06rem; font-weight: 700; }
+    .add-btn {
+      padding: 9px 14px; border-radius: 10px; border: 0;
+      background: var(--accent); color: var(--accent-ink);
+      font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: filter 0.15s, transform 0.15s;
+    }
+    .add-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+    /* Cart Drawer */
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.52); z-index: 90;
+      display: none; justify-content: flex-end; backdrop-filter: blur(3px);
+    }
+    .drawer-backdrop.open { display: flex; }
+    .drawer {
+      width: min(440px, 100vw); height: 100%; background: var(--surface); color: var(--ink);
+      display: flex; flex-direction: column; border-left: 1px solid var(--border);
+      box-shadow: -12px 0 40px rgba(0,0,0,0.28);
+    }
+    .drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px; border-bottom: 1px solid var(--border); }
+    .drawer-head h2 { font-family: var(--font-head); font-size: 1.15rem; }
+    .close-x { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface-2); color: var(--ink); cursor: pointer; font-size: 1.1rem; }
+    .ship-meter { padding: 12px 20px; background: var(--surface-2); border-bottom: 1px solid var(--border); font-size: 0.78rem; }
+    .ship-track { height: 6px; background: var(--border); border-radius: 99px; overflow: hidden; margin-top: 6px; }
+    .ship-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.3s ease; }
+    .cart-items { flex: 1; overflow-y: auto; padding: 16px 20px; display: flex; flex-direction: column; gap: 12px; }
+    .cart-empty { text-align: center; padding: 48px 16px; color: var(--muted); font-size: 0.9rem; }
+    .cart-row {
+      display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; align-items: center;
+      padding: 10px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2);
+    }
+    .cart-row img { width: 64px; height: 64px; border-radius: 8px; object-fit: cover; }
+    .cart-row h4 { font-size: 0.86rem; line-height: 1.25; }
+    .cart-row small { display: block; font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+    .qty-bar { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; }
+    .qty-btn { width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); cursor: pointer; font-weight: 700; }
+    .drawer-foot { padding: 16px 20px 20px; border-top: 1px solid var(--border); background: var(--surface); }
+    .promo-form { display: flex; gap: 8px; margin-bottom: 12px; }
+    .promo-input { flex: 1; padding: 9px 12px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-2); color: var(--ink); font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; text-transform: uppercase; }
+    .promo-msg { font-size: 0.76rem; margin-bottom: 10px; color: var(--accent); font-weight: 600; min-height: 18px; }
+    .totals-grid { display: grid; gap: 5px; font-size: 0.84rem; margin-bottom: 14px; }
+    .tot-row { display: flex; justify-content: space-between; color: var(--muted); }
+    .tot-row.grand { color: var(--ink); font-weight: 800; font-size: 1rem; padding-top: 8px; border-top: 1px solid var(--border); }
+    .checkout-btn {
+      width: 100%; padding: 13px; border-radius: 12px; border: 0;
+      background: var(--accent); color: var(--accent-ink);
+      font-size: 0.92rem; font-weight: 700; cursor: pointer;
+    }
+
+    /* Quick View & Receipt Modal */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 100;
+      display: none; align-items: center; justify-content: center; padding: 18px; backdrop-filter: blur(4px);
+    }
+    .modal-bg.open { display: flex; }
+    .modal-box {
+      width: min(760px, 100%); background: var(--surface); color: var(--ink);
+      border-radius: 20px; border: 1px solid var(--border); overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+    }
+    .qv-grid { display: grid; grid-template-columns: 1fr 1fr; }
+    .qv-img { width: 100%; height: 100%; min-height: 320px; object-fit: cover; display: block; background: var(--surface-2); }
+    .qv-content { padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+    .qv-specs { font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; padding: 10px 12px; border-radius: 10px; background: var(--surface-2); color: var(--muted); }
+    .receipt-box { padding: 28px; text-align: center; }
+    .receipt-code { font-family: 'IBM Plex Mono', monospace; display: inline-block; padding: 6px 14px; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--border); margin: 12px 0; font-weight: 700; color: var(--accent); }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%);
+      background: var(--hero-bg); color: var(--hero-ink); padding: 10px 18px; border-radius: 99px;
+      font-size: 0.84rem; font-weight: 600; z-index: 120; display: none; box-shadow: 0 10px 28px rgba(0,0,0,0.3);
+    }
+    .toast.show { display: block; }
+
+    @media (max-width: 1040px) { .products-grid { grid-template-columns: repeat(2, 1fr); } .hero-grid { grid-template-columns: 1fr; } .hero-preview-strip { grid-template-columns: repeat(4, 1fr); } }
+    @media (max-width: 640px) { .products-grid { grid-template-columns: 1fr; } .qv-grid { grid-template-columns: 1fr; } .header-inner { flex-wrap: wrap; height: auto; padding: 12px 0; } .search-wrap { order: 3; max-width: 100%; width: 100%; } }
+  </style>
+</head>
+<body>
+  <div class="promo-strip">
+    Free US Shipping over $85 &middot; Use code <code>PAWS10</code> for 10% OFF &middot; 6% VA Sales Tax Calculated Automatically
+  </div>
+
+  <header class="store-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-lockup">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <div>
+          <span class="brand-name">PawCraft Supply</span>
+          <span class="brand-sub">Premium Pet Care & Nutrition</span>
+        </div>
+      </a>
+      <div class="search-wrap">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="searchInput" class="search-input" type="search" placeholder="Search products, materials, categories..." />
+      </div>
+      <div class="header-actions">
+        <button id="wishFilterBtn" class="icon-pill" type="button" title="Toggle Saved Items">
+          &#9829; <span id="wishCount" class="count-badge">0</span>
+        </button>
+        <button id="openCartBtn" class="icon-pill primary" type="button">
+          Cart <span id="cartCount" class="count-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-eyebrow">VET-APPROVED MODERN PET ESSENTIALS</div>
+        <h1>Thoughtful comfort, nutrition & gear for happy dogs and cats.</h1>
+        <p>Washable orthopedic beds, non-toxic natural rubber toys, smart hydration fountains, and clean daily supplements.</p>
+        <div class="hero-stats">
+          <span>8 Studio Products</span>
+          <span>Live Cart &amp; Promo Engine</span>
+          <span>Quick-View &amp; Variants</span>
+        </div>
+      </div>
+      <div class="hero-preview-strip">
+        <div class="hero-mini"><img src="./img/p1.jpg" alt="Featured product 1" /></div>
+        <div class="hero-mini"><img src="./img/p2.jpg" alt="Featured product 2" /></div>
+        <div class="hero-mini"><img src="./img/p3.jpg" alt="Featured product 3" /></div>
+        <div class="hero-mini"><img src="./img/p4.jpg" alt="Featured product 4" /></div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="toolbar">
+      <div class="cat-pills" id="catPills"></div>
+      <div class="sort-wrap">
+        <label for="sortSelect">Sort:</label>
+        <select id="sortSelect" class="sort-select">
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="rating">Top Rated</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="products-grid" id="productsGrid"></div>
+  </main>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop">
+    <aside class="drawer" role="dialog" aria-label="Shopping Cart">
+      <div class="drawer-head">
+        <h2>Your Bag</h2>
+        <button class="close-x" id="closeCartBtn" type="button">&times;</button>
+      </div>
+      <div class="ship-meter">
+        <div id="shipText"></div>
+        <div class="ship-track"><div class="ship-fill" id="shipFill"></div></div>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="drawer-foot">
+        <form class="promo-form" id="promoForm">
+          <input id="promoInput" class="promo-input" placeholder="Promo code (PAWS10)" />
+          <button type="submit" class="icon-pill">Apply</button>
+        </form>
+        <div class="promo-msg" id="promoMsg"></div>
+        <div class="totals-grid">
+          <div class="tot-row"><span>Subtotal</span><span id="subVal">$0.00</span></div>
+          <div class="tot-row" id="discRow" style="display:none"><span>Discount (PAWS10)</span><span id="discVal">-$0.00</span></div>
+          <div class="tot-row"><span>Shipping</span><span id="shipVal">$0.00</span></div>
+          <div class="tot-row"><span>VA Sales Tax (6%)</span><span id="taxVal">$0.00</span></div>
+          <div class="tot-row grand"><span>Total</span><span id="totVal">$0.00</span></div>
+        </div>
+        <button id="checkoutBtn" class="checkout-btn" type="button">Complete Demo Checkout</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Quick View Modal -->
+  <div class="modal-bg" id="qvModal">
+    <div class="modal-box" id="qvBox"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+  (function(){
+    const STORE = {"slug": "ecommerce-pets", "brand": "PawCraft Supply", "promo": "PAWS10", "promoPct": 10, "freeShipAt": 85, "categories": ["all", "dogs", "cats", "wellness"], "variantLabel": "Pet Size", "products": [{"id": "bed", "name": "CloudRest Orthopedic Memory-Foam Bed", "cat": "dogs", "badge": "Best Seller", "price": 89.0, "rating": 4.9, "reviews": 324, "variants": ["Small", "Medium", "Large", "XL"], "desc": "4-inch human-grade CertiPUR-US memory foam relieves joint pressure with a zip-off washable linen cover.", "specs": "Waterproof Inner Liner · Non-Slip Base"}, {"id": "bowls", "name": "Elevated Oak & Ceramic Double Bowls", "cat": "dogs", "badge": "Design Pick", "price": 54.0, "rating": 4.9, "reviews": 198, "variants": ["Small (2×2 cup)", "Large (2×4 cup)"], "desc": "Ergonomic solid oak dining stand reduces neck strain with two lead-free heavyweight stoneware bowls.", "specs": "Dishwasher-Safe Ceramic · Spill-Guard Rim"}, {"id": "leash", "name": "Cognac Leather Collar & Brass Leash", "cat": "dogs", "badge": "Craft", "price": 68.0, "rating": 4.8, "reviews": 167, "variants": ["Small", "Medium", "Large"], "desc": "Supple vegetable-tanned leather that softens with every walk, finished with solid brass swivel clasps.", "specs": "6ft Leash + Collar Set · Solid Brass Hardware"}, {"id": "catpost", "name": "Nordic Wood & Sisal Cat Scratcher Tower", "cat": "cats", "badge": "Cat Favorite", "price": 76.0, "rating": 4.9, "reviews": 143, "variants": ["Standard 32\"", "Tall 42\""], "desc": "Weighted birch base and tightly woven natural sisal column with plush top perch built for healthy stretching.", "specs": "Zero-Wobble Base · Replaceable Sisal Sleeve"}, {"id": "toys", "name": "Natural Rubber Interactive Chew Trio", "cat": "dogs", "badge": "Durable", "price": 32.0, "rating": 4.8, "reviews": 251, "variants": ["Small/Med", "Heavy Chewer"], "desc": "BPA-free food-grade natural rubber treat puzzle, fetch ring, and textured dental bone safe for vigorous chewers.", "specs": "Set of 3 Toys · Dishwasher Top-Rack Safe"}, {"id": "fountain", "name": "WhisperFlow Smart Pet Water Fountain", "cat": "cats", "badge": "Smart Care", "price": 49.0, "rating": 4.9, "reviews": 289, "variants": ["2.5L Standard", "With 6 Filters"], "desc": "Ultra-quiet 22dB pump with triple activated-carbon filtration encourages cats and dogs to stay hydrated.", "specs": "2.5L Capacity · USB Powered · Low-Water LED"}, {"id": "harness", "name": "All-Weather Quilted Walking Harness", "cat": "dogs", "badge": "Comfort", "price": 44.0, "rating": 4.8, "reviews": 174, "variants": ["Small", "Medium", "Large"], "desc": "Breathable no-pull chest harness with dual front/back D-rings, reflective piping, and soft quick-clip buckles.", "specs": "No-Pull Design · Machine Washable"}, {"id": "chews", "name": "Daily Hip, Coat & Gut Wellness Chews", "cat": "wellness", "badge": "Vet Approved", "price": 36.0, "rating": 4.9, "reviews": 218, "variants": ["90 Chews (1 Mo)", "180 Chews (Save 15%)"], "desc": "Cold-pressed wild salmon omega-3, glucosamine, and probiotics crafted in the USA with zero corn or fillers.", "specs": "90 Soft Chews · Made in USA · NASC Certified"}]};
+    const CART_KEY = "ecom_cart_" + STORE.slug;
+    const WISH_KEY = "ecom_wish_" + STORE.slug;
+
+    let cart = [];
+    let wish = new Set();
+    let selectedVariants = {};
+    let activeCat = "all";
+    let onlyWish = false;
+    let searchQ = "";
+    let sortBy = "featured";
+    let promoActive = false;
+
+    try { cart = JSON.parse(localStorage.getItem(CART_KEY) || "[]"); } catch(_) { cart = []; }
+    try { wish = new Set(JSON.parse(localStorage.getItem(WISH_KEY) || "[]")); } catch(_) { wish = new Set(); }
+    STORE.products.forEach(p => { selectedVariants[p.id] = p.variants[0]; });
+
+    const fmt = n => "$" + n.toFixed(2);
+    const saveState = () => {
+      try {
+        localStorage.setItem(CART_KEY, JSON.stringify(cart));
+        localStorage.setItem(WISH_KEY, JSON.stringify([...wish]));
+      } catch(_) {}
+    };
+
+    let toastTimer;
+    function toast(msg){
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    function renderCats(){
+      const wrap = document.getElementById("catPills");
+      wrap.innerHTML = STORE.categories.map(c =>
+        `<button type="button" class="cat-btn ${activeCat===c && !onlyWish ? 'active' : ''}" data-cat="${c}">${c}</button>`
+      ).join("");
+      wrap.querySelectorAll("[data-cat]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCat = btn.dataset.cat;
+          onlyWish = false;
+          document.getElementById("wishFilterBtn").classList.remove("primary");
+          renderCats(); renderProducts();
+        });
+      });
+    }
+
+    function getFiltered(){
+      let list = STORE.products.map((p, idx) => ({...p, img: `./img/p${idx+1}.jpg`}));
+      if (onlyWish) list = list.filter(p => wish.has(p.id));
+      else if (activeCat !== "all") list = list.filter(p => p.cat === activeCat);
+      if (searchQ.trim()) {
+        const q = searchQ.toLowerCase();
+        list = list.filter(p => (p.name + " " + p.desc + " " + p.cat + " " + p.specs).toLowerCase().includes(q));
+      }
+      if (sortBy === "price-asc") list.sort((a,b) => a.price - b.price);
+      else if (sortBy === "price-desc") list.sort((a,b) => b.price - a.price);
+      else if (sortBy === "rating") list.sort((a,b) => b.rating - a.rating || b.reviews - a.reviews);
+      return list;
+    }
+
+    function addToCart(pid, variant){
+      const prod = STORE.products.find(p => p.id === pid);
+      if (!prod) return;
+      const v = variant || selectedVariants[pid] || prod.variants[0];
+      const key = pid + "::" + v;
+      const existing = cart.find(c => c.key === key);
+      if (existing) existing.qty++;
+      else {
+        const idx = STORE.products.findIndex(p => p.id === pid);
+        cart.push({ key, id: pid, name: prod.name, variant: v, price: prod.price, img: `./img/p${idx+1}.jpg`, qty: 1 });
+      }
+      saveState();
+      renderCart();
+      toast(`Added ${prod.name} (${v})`);
+    }
+
+    function renderProducts(){
+      const grid = document.getElementById("productsGrid");
+      const list = getFiltered();
+      document.getElementById("wishCount").textContent = wish.size;
+      if (!list.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:56px 20px;color:var(--muted)">No products match your filter. Try clearing search or category.</div>`;
+        return;
+      }
+      grid.innerHTML = list.map(p => {
+        const curV = selectedVariants[p.id];
+        const vars = p.variants.slice(0, 3).map(v =>
+          `<button type="button" class="var-chip ${v===curV?'active':''}" data-pid="${p.id}" data-var="${v}">${v}</button>`
+        ).join("");
+        return `
+          <article class="card">
+            <div class="card-media" data-qv="${p.id}">
+              <img src="${p.img}" alt="${p.name}" loading="lazy" />
+              <span class="card-badge">${p.badge}</span>
+              <button type="button" class="wish-btn ${wish.has(p.id)?'liked':''}" data-wish="${p.id}" aria-label="Save item">${wish.has(p.id)?'&#9829;':'&#9825;'}</button>
+              <button type="button" class="quick-pill" data-qv="${p.id}">Quick View</button>
+            </div>
+            <div class="card-body">
+              <div class="card-meta-row">
+                <span class="card-cat">${p.cat}</span>
+                <span class="card-rating"><span>&#9733;</span> ${p.rating} (${p.reviews})</span>
+              </div>
+              <h3 class="card-title" data-qv="${p.id}">${p.name}</h3>
+              <p class="card-desc">${p.desc}</p>
+              <div class="variant-row">${vars}</div>
+              <div class="card-foot">
+                <span class="price">${fmt(p.price)}</span>
+                <button type="button" class="add-btn" data-add="${p.id}">Add to Cart</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("[data-var]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedVariants[btn.dataset.pid] = btn.dataset.var;
+          renderProducts();
+        });
+      });
+      grid.querySelectorAll("[data-wish]").forEach(btn => {
+        btn.addEventListener("click", e => {
+          e.stopPropagation();
+          const id = btn.dataset.wish;
+          if (wish.has(id)) wish.delete(id); else wish.add(id);
+          saveState(); renderProducts();
+        });
+      });
+      grid.querySelectorAll("[data-add]").forEach(btn => {
+        btn.addEventListener("click", () => addToCart(btn.dataset.add));
+      });
+      grid.querySelectorAll("[data-qv]").forEach(el => {
+        el.addEventListener("click", () => openQuickView(el.dataset.qv));
+      });
+    }
+
+    function openQuickView(pid){
+      const idx = STORE.products.findIndex(p => p.id === pid);
+      const p = STORE.products[idx];
+      if (!p) return;
+      const box = document.getElementById("qvBox");
+      let chosen = selectedVariants[pid] || p.variants[0];
+      const renderQV = () => {
+        box.innerHTML = `
+          <div class="qv-grid">
+            <img class="qv-img" src="./img/p${idx+1}.jpg" alt="${p.name}" />
+            <div class="qv-content">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <span class="card-cat">${p.cat} &middot; ${p.badge}</span>
+                <button type="button" class="close-x" id="closeQv">&times;</button>
+              </div>
+              <h2 style="font-family:var(--font-head);font-size:1.35rem;line-height:1.2">${p.name}</h2>
+              <div class="card-rating"><span>&#9733;&#9733;&#9733;&#9733;&#9733;</span> ${p.rating} &middot; ${p.reviews} verified reviews</div>
+              <div class="price" style="font-size:1.35rem">${fmt(p.price)}</div>
+              <p style="font-size:0.88rem;color:var(--muted)">${p.desc}</p>
+              <div class="qv-specs">${p.specs}</div>
+              <div>
+                <div style="font-size:0.78rem;font-weight:700;margin-bottom:6px">${STORE.variantLabel}: ${chosen}</div>
+                <div class="variant-row">
+                  ${p.variants.map(v => `<button type="button" class="var-chip ${v===chosen?'active':''}" data-qv-var="${v}">${v}</button>`).join("")}
+                </div>
+              </div>
+              <button type="button" class="checkout-btn" id="qvAddBtn" style="margin-top:auto">Add to Cart — ${fmt(p.price)}</button>
+            </div>
+          </div>`;
+        box.querySelector("#closeQv").onclick = () => document.getElementById("qvModal").classList.remove("open");
+        box.querySelectorAll("[data-qv-var]").forEach(b => b.onclick = () => { chosen = b.dataset.qvVar; selectedVariants[pid] = chosen; renderQV(); renderProducts(); });
+        box.querySelector("#qvAddBtn").onclick = () => { addToCart(pid, chosen); document.getElementById("qvModal").classList.remove("open"); };
+      };
+      renderQV();
+      document.getElementById("qvModal").classList.add("open");
+    }
+
+    function renderCart(){
+      const totalQty = cart.reduce((s, c) => s + c.qty, 0);
+      document.getElementById("cartCount").textContent = totalQty;
+      const itemsEl = document.getElementById("cartItems");
+      if (!cart.length) {
+        itemsEl.innerHTML = `<div class="cart-empty">Your bag is empty.<br/>Add studio items to test live promo codes &amp; 6% VA tax.</div>`;
+      } else {
+        itemsEl.innerHTML = cart.map((c, i) => `
+          <div class="cart-row">
+            <img src="${c.img}" alt="${c.name}" />
+            <div>
+              <h4>${c.name}</h4>
+              <small>${c.variant} &middot; ${fmt(c.price)}</small>
+              <div class="qty-bar">
+                <button class="qty-btn" data-dec="${i}">-</button>
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:0.82rem;font-weight:700">${c.qty}</span>
+                <button class="qty-btn" data-inc="${i}">+</button>
+              </div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:0.88rem">${fmt(c.price * c.qty)}</div>
+              <button type="button" data-rem="${i}" style="border:0;background:none;color:var(--muted);font-size:0.74rem;cursor:pointer;margin-top:6px">Remove</button>
+            </div>
+          </div>
+        `).join("");
+        itemsEl.querySelectorAll("[data-dec]").forEach(b => b.onclick = () => { const i=+b.dataset.dec; if(cart[i].qty>1) cart[i].qty--; else cart.splice(i,1); saveState(); renderCart(); });
+        itemsEl.querySelectorAll("[data-inc]").forEach(b => b.onclick = () => { cart[+b.dataset.inc].qty++; saveState(); renderCart(); });
+        itemsEl.querySelectorAll("[data-rem]").forEach(b => b.onclick = () => { cart.splice(+b.dataset.rem,1); saveState(); renderCart(); });
+      }
+
+      const sub = cart.reduce((s, c) => s + c.price * c.qty, 0);
+      const disc = promoActive ? sub * (STORE.promoPct / 100) : 0;
+      const afterDisc = sub - disc;
+      const ship = sub === 0 ? 0 : (afterDisc >= STORE.freeShipAt ? 0 : 9.95);
+      const tax = afterDisc * 0.06;
+      const total = afterDisc + ship + tax;
+
+      const pct = Math.min(100, (afterDisc / STORE.freeShipAt) * 100);
+      document.getElementById("shipFill").style.width = pct + "%";
+      document.getElementById("shipText").textContent = afterDisc >= STORE.freeShipAt
+        ? "Unlocked! You qualify for FREE US Express Shipping."
+        : `Add ${fmt(Math.max(0, STORE.freeShipAt - afterDisc))} more for FREE US shipping.`;
+
+      document.getElementById("subVal").textContent = fmt(sub);
+      document.getElementById("discRow").style.display = promoActive && disc > 0 ? "flex" : "none";
+      document.getElementById("discVal").textContent = "-" + fmt(disc);
+      document.getElementById("shipVal").textContent = ship === 0 && sub > 0 ? "FREE" : fmt(ship);
+      document.getElementById("taxVal").textContent = fmt(tax);
+      document.getElementById("totVal").textContent = fmt(total);
+    }
+
+    document.getElementById("searchInput").addEventListener("input", e => { searchQ = e.target.value; renderProducts(); });
+    document.getElementById("sortSelect").addEventListener("change", e => { sortBy = e.target.value; renderProducts(); });
+    document.getElementById("wishFilterBtn").addEventListener("click", e => {
+      onlyWish = !onlyWish;
+      e.currentTarget.classList.toggle("primary", onlyWish);
+      renderCats(); renderProducts();
+    });
+    document.getElementById("openCartBtn").onclick = () => document.getElementById("cartBackdrop").classList.add("open");
+    document.getElementById("closeCartBtn").onclick = () => document.getElementById("cartBackdrop").classList.remove("open");
+    document.getElementById("cartBackdrop").addEventListener("click", e => { if (e.target.id === "cartBackdrop") e.target.classList.remove("open"); });
+    document.getElementById("qvModal").addEventListener("click", e => { if (e.target.id === "qvModal") e.target.classList.remove("open"); });
+
+    document.getElementById("promoForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const val = document.getElementById("promoInput").value.trim().toUpperCase();
+      const msg = document.getElementById("promoMsg");
+      if (val === STORE.promo) { promoActive = true; msg.textContent = `Applied ${STORE.promo} (${STORE.promoPct}% off)!`; }
+      else { promoActive = false; msg.textContent = `Try code ${STORE.promo} for ${STORE.promoPct}% off.`; }
+      renderCart();
+    });
+
+    document.getElementById("checkoutBtn").addEventListener("click", () => {
+      if (!cart.length) { toast("Add an item first!"); return; }
+      const orderNo = STORE.slug.slice(0,4).toUpperCase() + "-" + Math.floor(100000 + Math.random()*900000);
+      const tot = document.getElementById("totVal").textContent;
+      const itemsCount = cart.reduce((s,c) => s + c.qty, 0);
+      document.getElementById("cartBackdrop").classList.remove("open");
+      document.getElementById("qvBox").innerHTML = `
+        <div class="receipt-box">
+          <div style="font-size:2.4rem">&#10003;</div>
+          <h2 style="font-family:var(--font-head);margin-top:6px">Order Confirmed (Demo)</h2>
+          <div class="receipt-code">${orderNo}</div>
+          <p style="color:var(--muted);font-size:0.9rem;max-width:46ch;margin:8px auto 18px">
+            Thank you for testing <strong>${STORE.brand}</strong>. Processed <strong>${itemsCount}</strong> item(s) totaling <strong>${tot}</strong> (including 6% VA tax).
+          </p>
+          <button type="button" class="checkout-btn" style="max-width:260px" id="doneReceiptBtn">Continue Shopping</button>
+        </div>`;
+      document.getElementById("qvBox").querySelector("#doneReceiptBtn").onclick = () => document.getElementById("qvModal").classList.remove("open");
+      document.getElementById("qvModal").classList.add("open");
+      cart = []; promoActive = false; saveState(); renderCart();
+    });
+
+    renderCats();
+    renderProducts();
+    renderCart();
+  })();
+  </script>
+</body>
+</html>

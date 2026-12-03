@@ -524,37 +524,192 @@ button {
 }
 
 /* ============================================================
-   01 / INTERACTIVE FOLDERS EXPLORER
+   01 / ANDROID & GOOGLE PLAY APPS SHOWCASE
+   ============================================================ */
+.apps-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.app-showcase-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  transition: transform var(--ease), border-color var(--ease), box-shadow var(--ease);
+}
+
+.app-showcase-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+}
+
+.app-card-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.app-icon-img {
+  width: 82px;
+  height: 82px;
+  border-radius: 18px;
+  object-fit: cover;
+  border: 2px solid var(--border-strong);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+  flex-shrink: 0;
+}
+
+.app-card-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.app-play-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: rgba(16, 185, 129, 0.12);
+  color: #059669;
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+[data-theme="dark"] .app-play-badge {
+  color: #34d399;
+  background: rgba(52, 211, 153, 0.14);
+}
+
+.app-card-meta h3 {
+  font-family: var(--font-display);
+  font-size: 1.24rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+
+.app-tagline {
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+}
+
+.app-pkg-code {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-subtle);
+  background: var(--surface-2);
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+
+.app-desc {
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+  line-height: 1.55;
+}
+
+.app-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+/* ============================================================
+   02 / REAL AUTOMATIC INTERACTIVE FOLDERS EXPLORER
    ============================================================ */
 .anchor-offset {
   position: relative;
   top: -80px;
 }
 
+.folder-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 .folders-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 12px;
-  margin-bottom: 24px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 26px;
+  padding-top: 12px;
 }
 
 .folder-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   text-align: left;
-  padding: 18px;
-  border-radius: var(--radius-md);
+  padding: 18px 18px 16px;
+  margin-top: 10px;
+  border-radius: 0 var(--radius-md) var(--radius-md) var(--radius-md);
   border: 1px solid var(--border-strong);
   background: var(--surface);
   color: var(--ink);
   transition: border-color var(--ease), transform var(--ease), box-shadow var(--ease), background var(--ease);
 }
 
+/* Physical raised folder tab */
+.folder-card::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: -1px;
+  width: 92px;
+  height: 11px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-bottom: 0;
+  border-radius: 8px 10px 0 0;
+  transition: background var(--ease), border-color var(--ease);
+}
+
+/* Subtle paper sheet peeking inside open folder */
+.folder-card::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 96px;
+  right: 16px;
+  height: 4px;
+  border-radius: 3px 3px 0 0;
+  background: var(--accent);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity var(--ease), transform var(--ease);
+}
+
 .folder-card:hover {
   border-color: var(--ink);
-  transform: translateY(-2px);
+  transform: translateY(-3px);
   box-shadow: var(--shadow-card);
+}
+
+.folder-card:hover::before {
+  border-color: var(--ink);
+}
+
+.folder-card:hover::after,
+.folder-card.active::after {
+  opacity: 0.9;
+  transform: translateY(0);
 }
 
 .folder-card.active {
@@ -562,6 +717,208 @@ button {
   color: var(--solid-ink);
   border-color: var(--solid-bg);
   box-shadow: var(--shadow-card);
+}
+
+.folder-card.active::before {
+  background: var(--solid-bg);
+  border-color: var(--solid-bg);
+}
+
+/* Automatic Desktop Explorer Window */
+.explorer-window {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.explorer-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 11px 16px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.explorer-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.explorer-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.explorer-dots .dot-r { background: #ef4444; }
+.explorer-dots .dot-y { background: #f59e0b; }
+.explorer-dots .dot-g { background: #22c55e; }
+
+.explorer-layout {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  min-height: 440px;
+}
+
+.explorer-sidebar {
+  border-right: 1px solid var(--border);
+  background: var(--bg-tinted);
+  padding: 14px 10px;
+  max-height: 780px;
+  overflow-y: auto;
+}
+
+.explorer-sidebar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 10px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink-subtle);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 8px;
+}
+
+.tree-total-badge {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  padding: 1px 7px;
+  font-size: 0.68rem;
+}
+
+.tree-folder {
+  margin-bottom: 4px;
+}
+
+.tree-folder-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--ease), border-color var(--ease);
+}
+
+.tree-folder-btn:hover {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+.tree-folder.is-active > .tree-folder-btn {
+  background: var(--surface);
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.tree-chevron {
+  font-size: 0.7rem;
+  color: var(--ink-subtle);
+  transition: transform 0.2s ease;
+  display: inline-block;
+  width: 12px;
+}
+
+.tree-folder.is-open > .tree-folder-btn .tree-chevron {
+  transform: rotate(90deg);
+  color: var(--accent);
+}
+
+.tree-folder-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tree-folder-count {
+  font-size: 0.7rem;
+  color: var(--ink-subtle);
+  background: var(--surface-2);
+  padding: 1px 6px;
+  border-radius: 99px;
+}
+
+.tree-files {
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px 0 6px 18px;
+  margin-left: 14px;
+  border-left: 1px dashed var(--border-strong);
+}
+
+.tree-folder.is-open > .tree-files {
+  display: flex;
+}
+
+.tree-file-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 0.76rem;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--ease), color var(--ease);
+}
+
+.tree-file-btn:hover {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.tree-file-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tree-file-badge {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--surface-2);
+  color: var(--accent);
+  border: 1px solid var(--border);
+}
+
+.explorer-main {
+  padding: 20px;
+}
+
+.game-card.flash-highlight {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.25);
 }
 
 .folder-card-top {
@@ -1375,6 +1732,17 @@ button {
   }
   .folders-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+  .apps-grid {
+    grid-template-columns: 1fr;
+  }
+  .explorer-layout {
+    grid-template-columns: 1fr;
+  }
+  .explorer-sidebar {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+    max-height: 300px;
   }
 }
 

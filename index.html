@@ -6,7 +6,7 @@
     <title>Orlando Vivas — Software Developer</title>
     <meta
       name="description"
-      content="Orlando Vivas — Software developer in Springfield, VA studying at BYU-Pathway Worldwide. Python desktop apps, JavaScript web tools, and 4 browser games you can play in one click."
+      content="Orlando Vivas — Software developer in Alexandria, VA pursuing a B.S. in Software Development at Brigham Young University. 53 projects across Android, E-Commerce, JavaScript, C#, Python & MySQL."
     />
 
     <!-- LinkedIn & Social Open Graph -->
@@ -14,7 +14,7 @@
     <meta property="og:title" content="Orlando Vivas — Software Developer" />
     <meta
       property="og:description"
-      content="Software developer in Springfield, VA (C#, Python, JavaScript, MySQL). Explore my Python billing software and play 4 original browser games in 1 click."
+      content="Software developer in Alexandria, VA (C#, Python, JavaScript, MySQL). Explore my Python billing software and play 4 original browser games in 1 click."
     />
     <meta property="og:image" content="./og-preview.png" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -50,7 +50,7 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="./style.css?v=8" />
+    <link rel="stylesheet" href="./style.css?v=13" />
 
     <script type="application/ld+json">
       {
@@ -78,8 +78,8 @@
 
         <nav class="main-nav" id="main-nav" aria-label="Main navigation">
           <ul class="nav-links">
+            <li><a href="#apps" data-i18n="nav.apps">Android Apps</a></li>
             <li><a href="#folders" data-i18n="nav.folders">Folders</a></li>
-            <li><a href="#games" data-i18n="nav.games">Games</a></li>
             <li><a href="#about" data-i18n="nav.about">About</a></li>
             <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
           </ul>
@@ -146,7 +146,7 @@
           <div class="hero-copy">
             <p class="hero-kicker">
               <span class="live-indicator" aria-hidden="true"></span>
-              <span id="availability-text">SPRINGFIELD, VA · OPEN TO JUNIOR SOFTWARE ROLES</span>
+              <span id="availability-text">ALEXANDRIA, VA · OPEN TO JUNIOR SOFTWARE ROLES</span>
             </p>
 
             <h1 class="hero-headline" data-i18n="hero.headline">
@@ -154,7 +154,7 @@
             </h1>
 
             <p class="hero-bio" data-i18n="hero.bio">
-              I’m <strong>Orlando Vivas</strong> — a bilingual (English &amp; Spanish) software developer studying at <strong>BYU-Pathway Worldwide</strong>. Instead of only describing what I’ve learned, I put my working projects and four original games live here so you can test them in one click.
+              I’m <strong>Orlando Vivas</strong> — a bilingual (English &amp; Spanish) software developer pursuing a <strong>B.S. in Software Development at Brigham Young University</strong>. Explore my 2 Android games for Google Play, 7 E-Commerce stores, and 53 projects across 7 real folders below.
             </p>
 
             <div class="hero-actions">
@@ -206,54 +206,103 @@
         </div>
       </section>
 
-      <!-- 01 / SEPARATE PROJECT FOLDERS EXPLORER -->
+      <!-- 01 / ANDROID & GOOGLE PLAY APPS -->
+      <section class="section" id="apps">
+        <div class="container">
+          <div class="section-head-row">
+            <div>
+              <span class="section-num">01 / <span data-i18n="apps.eyebrow">Android &amp; Google Play</span></span>
+              <h2 class="section-title" data-i18n="apps.title">My 2 Android Games — Zero Ads &amp; Auto-Save</h2>
+              <p class="section-sub" data-i18n="apps.lead">
+                Both games are packaged as signed Android Kotlin apps (.aab &amp; .apk) for Google Play with offline play, automatic checkpoint saving, and zero advertisements. Test them right here in your browser or install the Android APK.
+              </p>
+            </div>
+            <a href="#folders" class="btn btn-sm btn-outline" id="jump-android-folder-btn" data-i18n="apps.openFolder">
+              Open android-apps/ Folder &darr;
+            </a>
+          </div>
+
+          <div class="apps-grid" id="mobile-apps-grid">
+            <!-- Populated from config.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 / AUTOMATIC PROJECT FOLDERS EXPLORER -->
       <section class="section section-tinted" id="folders">
         <div id="games" class="anchor-offset" aria-hidden="true"></div>
         <div id="work" class="anchor-offset" aria-hidden="true"></div>
         <div class="container">
           <div class="section-head-row">
             <div>
-              <span class="section-num">01 / <span data-i18n="folders.eyebrow">Project Folders</span></span>
-              <h2 class="section-title" data-i18n="folders.title">Organized by category — open any folder</h2>
+              <span class="section-num">02 / <span data-i18n="folders.eyebrow">Interactive Folder Explorer</span></span>
+              <h2 class="section-title" data-i18n="folders.title">Real project folders — click any folder to open</h2>
               <p class="section-sub" data-i18n="folders.lead">
-                Each area of my work lives in its own folder: playable browser games, an interactive e-commerce storefront, responsive websites, and Python desktop &amp; automation tools.
+                Every technology lives in its own automatic folder: Android Apps, JavaScript, Python, C#, MySQL, and HTML &amp; CSS. Open any folder or browse the live directory tree below to see exactly where each project lives.
               </p>
             </div>
-            <button type="button" class="filter-btn" id="show-all-folders-btn" data-i18n="folders.showAll">
-              View All Folders
-            </button>
+            <div class="folder-head-actions">
+              <button type="button" class="filter-btn" id="toggle-all-tree-btn" data-i18n="folders.expandTree">
+                Expand All Folders
+              </button>
+              <button type="button" class="filter-btn" id="show-all-folders-btn" data-i18n="folders.showAll">
+                View All Projects
+              </button>
+            </div>
           </div>
 
-          <!-- 4 Interactive Folder Cards -->
+          <!-- 6 Real Tabbed Visual Folder Cards -->
           <div class="folders-grid" id="folders-grid" role="tablist" aria-label="Project category folders">
             <!-- Rendered from config.js -->
           </div>
 
-          <!-- Active Folder Path Breadcrumb -->
-          <div class="folder-bar" id="folder-bar">
-            <div class="folder-path">
-              <span class="folder-dot" aria-hidden="true"></span>
-              <span id="active-folder-path">portfolio / games/</span>
+          <!-- Automatic Desktop Folder Explorer Window -->
+          <div class="explorer-window" id="explorer-window">
+            <div class="explorer-titlebar">
+              <div class="explorer-dots" aria-hidden="true">
+                <span class="dot-r"></span>
+                <span class="dot-y"></span>
+                <span class="dot-g"></span>
+              </div>
+              <div class="folder-path">
+                <span class="folder-dot" aria-hidden="true"></span>
+                <span id="active-folder-path">portfolio / javascript/</span>
+              </div>
+              <span class="folder-count-label" id="active-folder-count">13 items</span>
             </div>
-            <span class="folder-count-label" id="active-folder-count">4 items</span>
-          </div>
 
-          <!-- Items inside active folder -->
-          <div class="items-grid" id="folder-items-grid">
-            <!-- Rendered dynamically from config.js -->
+            <div class="explorer-layout">
+              <!-- Automatic Interactive Directory Tree -->
+              <aside class="explorer-sidebar" aria-label="Automatic folder directory map">
+                <div class="explorer-sidebar-head">
+                  <span data-i18n="folders.treeTitle">PORTFOLIO DIRECTORY</span>
+                  <span class="tree-total-badge" id="tree-total-badge">47</span>
+                </div>
+                <div class="explorer-tree" id="explorer-tree">
+                  <!-- Auto-rendered expandable folder tree -->
+                </div>
+              </aside>
+
+              <!-- Items inside active folder -->
+              <div class="explorer-main">
+                <div class="items-grid" id="folder-items-grid">
+                  <!-- Rendered dynamically from config.js -->
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- 02 / ABOUT & STACK (EDITORIAL 2-COLUMN) -->
+      <!-- 03 / ABOUT & STACK (EDITORIAL 2-COLUMN) -->
       <section class="section" id="about">
         <div class="container">
           <div class="about-grid">
             <div class="about-story">
-              <span class="section-num">02 / <span data-i18n="about.eyebrow">Background</span></span>
+              <span class="section-num">03 / <span data-i18n="about.eyebrow">Background</span></span>
               <h2 class="section-title" data-i18n="about.title">Learning by shipping real software</h2>
               <p data-i18n="about.p1">
-                I’m currently studying Software Development through <strong>BYU-Pathway Worldwide</strong> while living in <strong>Springfield, Virginia</strong>. I learn fastest by building complete programs from scratch — debugging real problems, organizing code cleanly, and putting my work online where people can actually use it.
+                I’m currently pursuing a <strong>B.S. in Software Development at Brigham Young University</strong> while living in <strong>Alexandria, Virginia</strong>. I learn fastest by building complete programs from scratch — debugging real problems, organizing code cleanly, and putting my work online where people can actually use it.
               </p>
               <p data-i18n="about.p2">
                 I speak both <strong>English and Spanish fluently</strong>, collaborate weekly in team coding activities using Git and GitHub, and I’m looking for my first role as a Junior Software Developer, Entry-Level Full-Stack/C#/.NET Developer, QA Tester, or Software Engineering Intern in Northern Virginia, DC, or remote.
@@ -263,14 +312,14 @@
                 <div class="edu-row">
                   <span class="mono-label">2025 — Present</span>
                   <div>
-                    <strong>BYU-Pathway Worldwide</strong>
-                    <p data-i18n="about.eduDetail">Software Development Program — Python, C#, JavaScript, HTML/CSS &amp; MySQL</p>
+                    <strong>Brigham Young University</strong>
+                    <p data-i18n="about.eduDetail">B.S. in Software Development — Full-Stack, Android, C#, Python, JavaScript &amp; MySQL</p>
                   </div>
                 </div>
                 <div class="edu-row">
                   <span class="mono-label" data-i18n="about.locLabel">Location</span>
                   <div>
-                    <strong id="about-location">Springfield, VA — Open to On-site, Hybrid &amp; Remote</strong>
+                    <strong id="about-location">Alexandria, VA — Open to On-site, Hybrid &amp; Remote</strong>
                     <p data-i18n="about.langDetail">Bilingual: English &amp; Spanish</p>
                   </div>
                 </div>
@@ -317,12 +366,12 @@
         </div>
       </section>
 
-      <!-- 03 / CONTACT -->
+      <!-- 04 / CONTACT -->
       <section class="section section-tinted" id="contact">
         <div class="container">
           <div class="contact-layout">
             <div class="contact-left">
-              <span class="section-num">03 / <span data-i18n="contact.eyebrow">Get in Touch</span></span>
+              <span class="section-num">04 / <span data-i18n="contact.eyebrow">Get in Touch</span></span>
               <h2 class="section-title" data-i18n="contact.title">Let’s talk about your team or an open role</h2>
               <p class="section-sub" data-i18n="contact.lead">
                 Whether you’re a hiring manager in Northern Virginia / DC, a recruiter, or a fellow developer who tried one of my games, feel free to email me directly or send a quick note here.
@@ -404,7 +453,7 @@
       <div class="container footer-inner">
         <p>
           &copy; <span id="current-year">2026</span> <span id="footer-name">Orlando Vivas</span> &middot;
-          <span data-i18n="footer.note">Hand-coded in Springfield, VA with plain HTML, CSS, and JavaScript.</span>
+          <span data-i18n="footer.note">Hand-coded in Alexandria, VA with plain HTML, CSS, and JavaScript.</span>
         </p>
         <a href="#top" class="text-link" data-i18n="footer.top">Back to top &uarr;</a>
       </div>
@@ -515,7 +564,7 @@
     <!-- TOAST -->
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-    <script src="./config.js?v=11"></script>
-    <script src="./script.js?v=11"></script>
+    <script src="./config.js?v=14"></script>
+    <script src="./script.js?v=14"></script>
   </body>
 </html>

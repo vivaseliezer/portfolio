@@ -1,24 +1,73 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Game</title>
-<link href="https://fonts.googleapis.com/css2?family=Lobster&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Highway Car Dodge — Turbo Night HD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-<div class="game">
-<div class="score"></div>
-<div class="highScore"></div>
-<div class="startScreen">
-<p class="ClickToStart">Click here to start the game <br><br></p>
-<p> INSTRUCTIONS: <br>
-Use Arrow keys to move the car <br>
-If you hit any car then game will end</p>
-</div>
-<div class="gameArea"></div>
-</div>
-<script src="game.js"></script>
+  <div class="stage">
+    <canvas id="roadCanvas" aria-label="Highway Car Dodge HD"></canvas>
+
+    <!-- Crisp Arcade Racing HUD -->
+    <div class="hud" id="hud">
+      <div class="hud-card">
+        <span class="hud-label">SCORE</span>
+        <span class="hud-val" id="scoreVal">0</span>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">BEST</span>
+        <span class="hud-val gold" id="highScoreVal">0</span>
+      </div>
+      <div class="hud-card speed-card">
+        <span class="hud-label">SPEED</span>
+        <span class="hud-val cyan"><span id="speedVal">68</span> <small>MPH</small></span>
+      </div>
+      <div class="hud-card nitro-card">
+        <span class="hud-label">NITRO [SPACE]</span>
+        <div class="nitro-track"><div class="nitro-fill" id="nitroFill"></div></div>
+      </div>
+      <button type="button" class="mute-btn" id="muteBtn" aria-label="Toggle Sound" title="Toggle Sound">🔊</button>
+    </div>
+
+    <div class="combo-banner" id="comboBanner" hidden>NEAR MISS ×2</div>
+
+    <!-- Start / Crash Overlay -->
+    <div class="overlay" id="startScreen">
+      <div class="panel">
+        <span class="eyebrow">TURBO NIGHT · HD EDITION</span>
+        <h1 id="overlayTitle">HIGHWAY CAR DODGE</h1>
+        <p class="subtitle" id="overlaySub">
+          Weave through midnight expressway traffic, rack up Near-Miss combos, and fire Nitro boosts at 180+ MPH.
+        </p>
+
+        <div class="final-stats" id="finalStats" hidden>
+          <div><span>FINAL SCORE</span><strong id="finalScore">0</strong></div>
+          <div><span>TOP SPEED</span><strong id="finalSpeed">0 MPH</strong></div>
+          <div><span>NEAR MISSES</span><strong id="finalNear">0</strong></div>
+        </div>
+
+        <button type="button" class="start-btn" id="startBtn">IGNITE ENGINE</button>
+
+        <div class="controls-row">
+          <span><kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> or <kbd>WASD</kbd> Steer</span>
+          <span><kbd>SPACE</kbd> / <kbd>SHIFT</kbd> Nitro Boost</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Touch Controls -->
+    <div class="touch-controls" id="touchControls">
+      <button type="button" class="touch-btn" id="touchLeft" aria-label="Steer Left">◀</button>
+      <button type="button" class="touch-btn nitro" id="touchNitro" aria-label="Nitro Boost">⚡</button>
+      <button type="button" class="touch-btn" id="touchRight" aria-label="Steer Right">▶</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
 </body>
 </html>

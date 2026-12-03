@@ -3,42 +3,74 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Goat vs The Legends (4K Anime Edition)</title>
+    <title>The Goat vs The Legends — 4K Folklore Edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="stylesheet" href="css/style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Creepster&family=Inter:wght@500;700&display=swap" rel="stylesheet">
 </head>
 <body>
     <div id="game-container">
         <!-- Start Screen -->
         <div id="start-screen" class="ui-screen">
-            <h1>THE GOAT</h1>
-            <p style="font-size: 2rem;">4K Anime Edition</p>
-            <p>Save your home from El Cadejo, La Llorona, and El Duende.</p>
-            <p class="controls">Controls: WASD or Arrows to move.<br>SPACE to ram.</p>
-            <button id="start-btn">START GAME</button>
+            <div class="screen-card">
+                <p class="eyebrow">4K ULTRA HD · FOLKLORE ACTION BRAWLER</p>
+                <h1>THE GOAT</h1>
+                <p class="tagline">vs. The Legends of the Night</p>
+                <p class="desc">Defend your moonlit village from <strong>El Cadejo</strong>, <strong>La Llorona</strong>, and <strong>El Duende</strong> using blazing golden horn rams.</p>
+                <div class="legend-strip">
+                    <span>🐺 El Cadejo · Fast Hunter</span>
+                    <span>👻 La Llorona · Spectral Wraith</span>
+                    <span>🎩 El Duende · Shadow Trickster</span>
+                </div>
+                <p class="controls"><kbd>WASD</kbd> or <kbd>Arrows</kbd> Move &nbsp;·&nbsp; <kbd>SPACE</kbd> Golden Horn Ram</p>
+                <button id="start-btn">ENTER THE NIGHT</button>
+            </div>
         </div>
 
         <!-- Game Over Screen -->
         <div id="game-over-screen" class="ui-screen hidden">
-            <h1>Game Over</h1>
-            <p>The legends overtook your home.</p>
-            <p id="final-score" style="font-size: 3rem;">Score: 0</p>
-            <button id="restart-btn">TRY AGAIN</button>
-        </div>
-
-        <!-- HUD: Health and Score -->
-        <div id="hud" class="hidden">
-            <div id="health-bar">
-                <div id="health-fill"></div>
+            <div class="screen-card">
+                <p class="eyebrow">THE NIGHT CLAIMED THE VILLAGE</p>
+                <h1>GAME OVER</h1>
+                <p class="desc">The legends overwhelmed your defenses.</p>
+                <div class="final-grid">
+                    <div class="final-box"><span>SCORE</span><strong id="final-score">0</strong></div>
+                    <div class="final-box"><span>BANISHED</span><strong id="final-kills">0</strong></div>
+                    <div class="final-box"><span>BEST</span><strong id="final-best">0</strong></div>
+                </div>
+                <button id="restart-btn">FIGHT AGAIN</button>
             </div>
-            <div id="score-display">Score: <span id="score">0</span></div>
         </div>
 
-        <!-- The game canvas in TRUE 4K resolution (Ultra HD) -->
+        <!-- Gothic HUD -->
+        <div id="hud" class="hidden">
+            <div class="hud-left">
+                <div class="hp-wrap">
+                    <span class="hud-tag">VITALITY</span>
+                    <div id="health-bar"><div id="health-fill"></div></div>
+                </div>
+                <div class="ram-wrap">
+                    <span class="hud-tag">RAM CHARGE</span>
+                    <div id="ram-bar"><div id="ram-fill"></div></div>
+                </div>
+            </div>
+            <div class="hud-right">
+                <div class="score-pill">
+                    <span class="hud-tag">BANISHED</span>
+                    <strong id="kills-display">0</strong>
+                </div>
+                <div class="score-pill gold">
+                    <span class="hud-tag">SCORE</span>
+                    <strong id="score">0</strong>
+                </div>
+                <button id="mute-btn" type="button" title="Toggle Sound">🔊</button>
+            </div>
+        </div>
+
+        <!-- True 4K Ultra HD Canvas (3840x2160) -->
         <canvas id="gameCanvas" width="3840" height="2160"></canvas>
     </div>
 
-    <!-- Game Engine Scripts -->
     <script src="js/entities.js"></script>
     <script src="js/game.js"></script>
 </body>

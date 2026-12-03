@@ -2,11 +2,11 @@ using System;
 
 namespace OrlandoVivas.CSharpLab
 {
-    public static class Program
+    internal static class Program
     {
-        public static void Main(string[] args)
+        private static void Main()
         {
-            Console.WriteLine("=== Orlando Vivas — C# / .NET 10 Project Suite ===\n");
+            Console.WriteLine("=== Orlando Vivas — C# / .NET 10 Project Suite (11 Modules) ===\n");
             InventoryManager.RunDemo();
             Console.WriteLine();
             BankAccount.RunDemo();
@@ -18,7 +18,17 @@ namespace OrlandoVivas.CSharpLab
             ExpenseAnalytics.RunDemo();
             Console.WriteLine();
             MiniJsonApi.RunSelfCheck();
-            Console.WriteLine("\nAll 6 C# modules executed cleanly.");
+            Console.WriteLine();
+            ClinicAppointmentEngine.RunDemo();
+            Console.WriteLine();
+            RestaurantPaymentPos.RunDemo();
+            Console.WriteLine();
+            HotelReservationManager.RunDemo();
+            Console.WriteLine();
+            GymMembershipBilling.RunDemo();
+            Console.WriteLine();
+            PriorityQueueAlgorithm.RunDemo();
+            Console.WriteLine("\nAll 11 C# modules executed cleanly.");
         }
     }
 }

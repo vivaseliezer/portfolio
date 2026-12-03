@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather Pulse — Live Forecast App</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #0f172a; --card: #1e293b; --line: #334155; --ink: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: var(--ink);
+      background: linear-gradient(145deg, #0b132b 0%, #1c2541 55%, #0f172a 100%);
+      display: grid; place-items: center; padding: 24px 16px;
+    }
+    .app { width: min(760px, 100%); display: grid; gap: 16px; }
+    .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .brand { font-weight: 800; font-size: 1.2rem; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
+    .brand span { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; color: var(--accent); background: rgba(56,189,248,.14); padding: 3px 8px; border-radius: 999px; }
+    .unit-btn { background: var(--card); border: 1px solid var(--line); color: var(--ink); padding: 7px 14px; border-radius: 999px; font-weight: 700; cursor: pointer; }
+    .search-bar { display: flex; gap: 10px; }
+    .search-bar input {
+      flex: 1; padding: 13px 18px; border-radius: 12px; border: 1px solid var(--line);
+      background: rgba(30,41,59,.88); color: var(--ink); font: inherit; font-size: 0.98rem;
+    }
+    .search-bar input:focus { outline: 2px solid var(--accent); border-color: transparent; }
+    .search-bar button {
+      padding: 0 22px; border-radius: 12px; border: 0; background: var(--accent); color: #082f49;
+      font-weight: 800; cursor: pointer; font: inherit;
+    }
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip {
+      background: rgba(30,41,59,.75); border: 1px solid var(--line); color: #cbd5e1;
+      padding: 6px 13px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+    .chip:hover, .chip.active { border-color: var(--accent); color: #fff; background: rgba(56,189,248,.16); }
+    .hero-card {
+      background: linear-gradient(155deg, rgba(30,41,59,.94), rgba(15,23,42,.96));
+      border: 1px solid var(--line); border-radius: 20px; padding: 26px;
+      display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; align-items: center;
+      box-shadow: 0 18px 45px rgba(0,0,0,.35);
+    }
+    .city-name { font-size: 1.65rem; font-weight: 800; }
+    .condition { color: #bae6fd; font-weight: 600; margin-top: 4px; }
+    .temp-row { display: flex; align-items: center; gap: 14px; margin-top: 14px; }
+    .icon { font-size: 3.6rem; line-height: 1; }
+    .temp { font-size: 3.4rem; font-weight: 800; letter-spacing: -0.04em; }
+    .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .metric { background: rgba(15,23,42,.65); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+    .metric small { display: block; color: var(--muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: .08em; }
+    .metric strong { font-size: 1.15rem; margin-top: 4px; display: block; }
+    .forecast { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+    .day-card {
+      background: rgba(30,41,59,.85); border: 1px solid var(--line); border-radius: 14px;
+      padding: 14px 10px; text-align: center;
+    }
+    .day-card .d-lbl { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+    .day-card .d-ic { font-size: 1.7rem; margin: 8px 0; }
+    .day-card .d-t { font-weight: 800; font-size: 0.96rem; }
+    .status { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; color: var(--muted); text-align: right; }
+    @media (max-width: 640px) {
+      .hero-card { grid-template-columns: 1fr; }
+      .forecast { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="top">
+      <div class="brand">Weather Pulse <span>LIVE API + FORECAST</span></div>
+      <button type="button" class="unit-btn" id="unitBtn">Switch to °F</button>
+    </div>
+
+    <form class="search-bar" id="form">
+      <input type="text" id="search" placeholder="Search city (e.g. Springfield, Tokyo, Madrid, New York)..." autocomplete="off" />
+      <button type="submit">Search</button>
+    </form>
+
+    <div class="chips" id="quickCities">
+      <button type="button" class="chip active" data-city="Springfield, US">Springfield, VA</button>
+      <button type="button" class="chip" data-city="Washington">Washington, DC</button>
+      <button type="button" class="chip" data-city="New York">New York</button>
+      <button type="button" class="chip" data-city="San Salvador">San Salvador</button>
+      <button type="button" class="chip" data-city="Tokyo">Tokyo</button>
+    </div>
+
+    <section class="hero-card" id="heroCard"></section>
+    <section class="forecast" id="forecastGrid"></section>
+    <p class="status" id="statusLine">Ready</p>
+  </div>
+
+  <script>
+    const FALLBACK = {
+      'springfield, us': { name: 'Springfield, VA', tempC: 14, feelsC: 12, desc: 'Partly Cloudy', icon: '⛅', humidity: 58, wind: 11, pressure: 1018 },
+      'washington':      { name: 'Washington, DC',  tempC: 15, feelsC: 14, desc: 'Clear Sky',     icon: '☀️', humidity: 52, wind: 9,  pressure: 1020 },
+      'new york':        { name: 'New York, NY',    tempC: 11, feelsC: 9,  desc: 'Light Breeze',  icon: '🌤️', humidity: 61, wind: 16, pressure: 1015 },
+      'san salvador':    { name: 'San Salvador, SV',tempC: 28, feelsC: 30, desc: 'Warm & Sunny',  icon: '☀️', humidity: 68, wind: 8,  pressure: 1012 },
+      'tokyo':           { name: 'Tokyo, JP',       tempC: 17, feelsC: 16, desc: 'Scattered Clouds', icon: '⛅', humidity: 64, wind: 13, pressure: 1016 },
+    };
+
+    const WMO_MAP = {
+      0: ['Clear Sky', '☀️'], 1: ['Mostly Clear', '🌤️'], 2: ['Partly Cloudy', '⛅'], 3: ['Overcast', '☁️'],
+      45: ['Foggy', '🌫️'], 51: ['Light Drizzle', '🌦️'], 61: ['Rain Showers', '🌧️'], 63: ['Steady Rain', '🌧️'],
+      71: ['Light Snow', '❄️'], 80: ['Passing Showers', '🌦️'], 95: ['Thunderstorm', '⛈️'],
+    };
+
+    let useFahrenheit = false;
+    let currentData = FALLBACK['springfield, us'];
+    let currentForecast = [];
+
+    const heroCard = document.getElementById('heroCard');
+    const forecastGrid = document.getElementById('forecastGrid');
+    const statusLine = document.getElementById('statusLine');
+    const unitBtn = document.getElementById('unitBtn');
+
+    const fmtTemp = (c) => useFahrenheit ? `${Math.round(c * 9 / 5 + 32)}°F` : `${Math.round(c)}°C`;
+
+    function buildDefaultForecast(baseC) {
+      const days = ['Thu', 'Fri', 'Sat', 'Sun', 'Mon'];
+      const icons = ['☀️', '⛅', '🌤️', '🌧️', '☀️'];
+      return days.map((d, i) => ({ day: d, icon: icons[i], hi: baseC + [2, 1, 3, -1, 2][i], lo: baseC - [5, 6, 4, 7, 5][i] }));
+    }
+
+    function render() {
+      const d = currentData;
+      heroCard.innerHTML = `
+        <div>
+          <div class="city-name">${d.name}</div>
+          <div class="condition">${d.desc}</div>
+          <div class="temp-row">
+            <span class="icon">${d.icon}</span>
+            <span class="temp">${fmtTemp(d.tempC)}</span>
+          </div>
+        </div>
+        <div class="metrics">
+          <div class="metric"><small>Feels Like</small><strong>${fmtTemp(d.feelsC)}</strong></div>
+          <div class="metric"><small>Humidity</small><strong>${d.humidity}%</strong></div>
+          <div class="metric"><small>Wind</small><strong>${d.wind} km/h</strong></div>
+          <div class="metric"><small>Pressure</small><strong>${d.pressure} hPa</strong></div>
+        </div>`;
+
+      const list = currentForecast.length ? currentForecast : buildDefaultForecast(d.tempC);
+      forecastGrid.innerHTML = list.map((f) => `
+        <div class="day-card">
+          <div class="d-lbl">${f.day}</div>
+          <div class="d-ic">${f.icon}</div>
+          <div class="d-t">${fmtTemp(f.hi)} / <span style="color:#94a3b8">${fmtTemp(f.lo)}</span></div>
+        </div>`).join('');
+    }
+
+    async function fetchCity(query) {
+      const key = query.trim().toLowerCase();
+      statusLine.textContent = `Fetching live weather for "${query}"...`;
+      try {
+        const geoRes = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query.split(',')[0])}&count=1&language=en&format=json`);
+        const geo = await geoRes.json();
+        if (!geo.results || !geo.results.length) throw new Error('City not found');
+        const loc = geo.results[0];
+        const wRes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${loc.latitude}&longitude=${loc.longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,pressure_msl&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=5`);
+        const w = await wRes.json();
+        const cur = w.current;
+        const [desc, icon] = WMO_MAP[cur.weather_code] || ['Partly Cloudy', '⛅'];
+        currentData = {
+          name: `${loc.name}${loc.admin1 ? ', ' + loc.admin1 : ''}`,
+          tempC: cur.temperature_2m,
+          feelsC: cur.apparent_temperature,
+          desc, icon,
+          humidity: cur.relative_humidity_2m,
+          wind: Math.round(cur.wind_speed_10m),
+          pressure: Math.round(cur.pressure_msl),
+        };
+        currentForecast = w.daily.time.map((iso, i) => {
+          const dt = new Date(iso + 'T12:00:00');
+          const day = dt.toLocaleDateString('en-US', { weekday: 'short' });
+          const [, ic] = WMO_MAP[w.daily.weather_code[i]] || ['', '⛅'];
+          return { day, icon: ic, hi: w.daily.temperature_2m_max[i], lo: w.daily.temperature_2m_min[i] };
+        });
+        statusLine.textContent = `Live data updated · Open-Meteo API (${loc.latitude.toFixed(2)}, ${loc.longitude.toFixed(2)})`;
+      } catch {
+        currentData = FALLBACK[key] || { name: query.trim(), tempC: 19, feelsC: 18, desc: 'Clear Sky', icon: '🌤️', humidity: 55, wind: 10, pressure: 1016 };
+        currentForecast = buildDefaultForecast(currentData.tempC);
+        statusLine.textContent = 'Offline cached forecast active';
+      }
+      render();
+    }
+
+    document.getElementById('form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = document.getElementById('search').value.trim();
+      if (q) fetchCity(q);
+    });
+
+    document.getElementById('quickCities').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-city]');
+      if (!btn) return;
+      document.querySelectorAll('.chip').forEach((c) => c.classList.remove('active'));
+      btn.classList.add('active');
+      fetchCity(btn.dataset.city);
+    });
+
+    unitBtn.addEventListener('click', () => {
+      useFahrenheit = !useFahrenheit;
+      unitBtn.textContent = useFahrenheit ? 'Switch to °C' : 'Switch to °F';
+      render();
+    });
+
+    render();
+    fetchCity('Springfield, US');
+  </script>
+</body>
+</html>

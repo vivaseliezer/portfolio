@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedCare Clinic — Appointments & Co-Pay Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #f1f5f9; --card: #ffffff; --line: #e2e8f0; --ink: #0f172a; --muted: #64748b; --teal: #0f766e; --blue: #2563eb; --amber: #d97706; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--ink); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; padding: 20px; }
+    .app { max-width: 1120px; margin: 0 auto; display: grid; gap: 18px; }
+    .top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .top h1 { font-size: 1.4rem; display: flex; align-items: center; gap: 10px; }
+    .badge { font-size: 0.72rem; background: #ccfbf1; color: var(--teal); padding: 4px 10px; border-radius: 999px; font-weight: 800; }
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+    .kpi small { color: var(--muted); font-size: 0.74rem; font-weight: 700; text-transform: uppercase; }
+    .kpi strong { display: block; font-size: 1.55rem; margin-top: 4px; color: var(--ink); }
+    .grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 18px; align-items: start; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+    .card-head h2 { font-size: 1.05rem; }
+    select, input {
+      padding: 8px 11px; border: 1px solid var(--line); border-radius: 9px; font: inherit; font-size: 0.86rem; background: #fff;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th { text-align: left; color: var(--muted); font-size: 0.74rem; text-transform: uppercase; padding: 8px 6px; border-bottom: 1px solid var(--line); }
+    td { padding: 10px 6px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+    .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
+    .st-Scheduled { background: #e0f2fe; color: #0369a1; }
+    .st-CheckedIn { background: #fef3c7; color: #b45309; }
+    .st-Completed { background: #dcfce7; color: #15803d; }
+    .btn-xs { padding: 5px 9px; border-radius: 7px; border: 1px solid var(--line); background: #f8fafc; font: inherit; font-size: 0.75rem; font-weight: 700; cursor: pointer; }
+    .btn-xs.pay { background: #ecfdf5; border-color: #86efac; color: #15803d; }
+    .btn-xs:hover { filter: brightness(0.95); }
+    form.book { display: grid; gap: 10px; }
+    form.book label { font-size: 0.76rem; font-weight: 700; color: var(--muted); display: grid; gap: 4px; }
+    .submit-btn { padding: 11px; border: 0; border-radius: 10px; background: var(--teal); color: #fff; font: inherit; font-weight: 800; cursor: pointer; margin-top: 4px; }
+    @media (max-width: 840px) { .kpis { grid-template-columns: repeat(2, 1fr); } .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="top">
+      <h1>🏥 MedCare Clinic Dashboard <span class="badge">APPOINTMENTS &amp; CO-PAYS</span></h1>
+      <span style="font-size:0.84rem;color:#64748b;font-weight:600">Springfield Medical Center · Live Schedule</span>
+    </div>
+
+    <section class="kpis">
+      <div class="kpi"><small>Appointments Today</small><strong id="kpiTotal">0</strong></div>
+      <div class="kpi"><small>Checked-In / Waiting</small><strong id="kpiWaiting">0</strong></div>
+      <div class="kpi"><small>Completed Visits</small><strong id="kpiDone">0</strong></div>
+      <div class="kpi"><small>Co-Pays Collected</small><strong id="kpiRev">$0</strong></div>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <div class="card-head">
+          <h2>Patient Schedule</h2>
+          <select id="docFilter">
+            <option value="All">All Doctors</option>
+            <option value="Dr. Elena Morales">Dr. Elena Morales (Pediatrics)</option>
+            <option value="Dr. Marcus Chen">Dr. Marcus Chen (Cardiology)</option>
+            <option value="Dr. Sofia Patel">Dr. Sofia Patel (General)</option>
+          </select>
+        </div>
+        <div style="overflow-x:auto">
+          <table>
+            <thead><tr><th>Time</th><th>Patient</th><th>Doctor</th><th>Status</th><th>Co-Pay</th><th>Actions</th></tr></thead>
+            <tbody id="apptBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <aside class="card">
+        <div class="card-head"><h2>Book New Appointment</h2></div>
+        <form class="book" id="bookForm">
+          <label>Patient Full Name <input type="text" id="pName" required placeholder="e.g. Carlos Mendoza" /></label>
+          <label>Doctor &amp; Specialty
+            <select id="pDoc">
+              <option>Dr. Elena Morales</option>
+              <option>Dr. Marcus Chen</option>
+              <option>Dr. Sofia Patel</option>
+            </select>
+          </label>
+          <label>Time Slot
+            <select id="pTime">
+              <option>09:00 AM</option><option>10:30 AM</option><option>11:45 AM</option>
+              <option>02:00 PM</option><option>03:30 PM</option><option>04:45 PM</option>
+            </select>
+          </label>
+          <label>Visit Reason <input type="text" id="pReason" required placeholder="Annual checkup / Follow-up" /></label>
+          <label>Co-Pay Amount ($) <input type="number" id="pCopay" value="35" min="0" max="500" required /></label>
+          <button type="submit" class="submit-btn">+ Schedule Appointment</button>
+        </form>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const appointments = [
+      { id: 1, time: '09:00 AM', patient: 'Lucia Navarro', doctor: 'Dr. Elena Morales', reason: 'Pediatric Wellness', status: 'Completed', copay: 30, paid: true },
+      { id: 2, time: '10:15 AM', patient: 'David Kim', doctor: 'Dr. Marcus Chen', reason: 'EKG Follow-up', status: 'CheckedIn', copay: 50, paid: true },
+      { id: 3, time: '11:30 AM', patient: 'Ana Gutierrez', doctor: 'Dr. Sofia Patel', reason: 'Lab Review', status: 'Scheduled', copay: 25, paid: false },
+      { id: 4, time: '01:45 PM', patient: 'Robert Miller', doctor: 'Dr. Marcus Chen', reason: 'Blood Pressure Check', status: 'Scheduled', copay: 45, paid: false },
+    ];
+    let nextId = 5;
+
+    const docFilter = document.getElementById('docFilter');
+    const apptBody = document.getElementById('apptBody');
+
+    function render() {
+      const f = docFilter.value;
+      const list = f === 'All' ? appointments : appointments.filter((a) => a.doctor === f);
+
+      document.getElementById('kpiTotal').textContent = appointments.length;
+      document.getElementById('kpiWaiting').textContent = appointments.filter((a) => a.status === 'CheckedIn').length;
+      document.getElementById('kpiDone').textContent = appointments.filter((a) => a.status === 'Completed').length;
+      const rev = appointments.filter((a) => a.paid).reduce((s, a) => s + a.copay, 0);
+      document.getElementById('kpiRev').textContent = `$${rev}`;
+
+      apptBody.innerHTML = list.map((a) => `
+        <tr>
+          <td><strong>${a.time}</strong></td>
+          <td><div><strong>${a.patient}</strong></div><div style="font-size:.74rem;color:#64748b">${a.reason}</div></td>
+          <td>${a.doctor}</td>
+          <td><span class="pill st-${a.status}">${a.status === 'CheckedIn' ? 'Checked-In' : a.status}</span></td>
+          <td>${a.paid ? `<strong style="color:#15803d">$${a.copay} Paid</strong>` : `<span style="color:#b45309">$${a.copay} Due</span>`}</td>
+          <td style="white-space:nowrap">
+            <button type="button" class="btn-xs" data-next="${a.id}">${a.status === 'Scheduled' ? 'Check In' : a.status === 'CheckedIn' ? 'Complete' : 'Done ✓'}</button>
+            ${a.paid ? '' : `<button type="button" class="btn-xs pay" data-pay="${a.id}">Pay $${a.copay}</button>`}
+          </td>
+        </tr>`).join('');
+    }
+
+    apptBody.addEventListener('click', (e) => {
+      const n = e.target.closest('[data-next]'), p = e.target.closest('[data-pay]');
+      if (n) {
+        const a = appointments.find((x) => x.id === Number(n.dataset.next));
+        if (a.status === 'Scheduled') a.status = 'CheckedIn';
+        else if (a.status === 'CheckedIn') a.status = 'Completed';
+      }
+      if (p) {
+        const a = appointments.find((x) => x.id === Number(p.dataset.pay));
+        a.paid = true;
+      }
+      render();
+    });
+
+    document.getElementById('bookForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      appointments.push({
+        id: nextId++,
+        time: document.getElementById('pTime').value,
+        patient: document.getElementById('pName').value.trim(),
+        doctor: document.getElementById('pDoc').value,
+        reason: document.getElementById('pReason').value.trim(),
+        status: 'Scheduled',
+        copay: Number(document.getElementById('pCopay').value),
+        paid: false,
+      });
+      e.target.reset();
+      document.getElementById('pCopay').value = 35;
+      render();
+    });
+
+    docFilter.addEventListener('change', render);
+    render();
+  </script>
+</body>
+</html>
