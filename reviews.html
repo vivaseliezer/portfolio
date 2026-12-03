@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bloc de Reseñas y Opiniones — Juegos de Orlando Vivas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      const saved = localStorage.getItem("ov-theme-v2");
+      if (saved === "light" || saved === "dark") {
+        document.documentElement.setAttribute("data-theme", saved);
+      }
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-2: #efece4;
+      --ink: #161513;
+      --muted: #5a5750;
+      --border: #dcd6c9;
+      --accent: #c2410c;
+      --accent-soft: rgba(194, 65, 12, 0.1);
+      --gold: #eab308;
+      --line: rgba(180, 168, 148, 0.35);
+    }
+    [data-theme="dark"] {
+      --bg: #111110;
+      --surface: #1a1917;
+      --surface-2: #24221f;
+      --ink: #f5f3ee;
+      --muted: #a8a298;
+      --border: #312e2a;
+      --accent: #ea580c;
+      --accent-soft: rgba(234, 88, 12, 0.16);
+      --line: rgba(255, 255, 255, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding-bottom: 64px;
+    }
+    button, input, select, textarea { font-family: inherit; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      height: 64px;
+    }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      text-decoration: none; color: var(--ink); font-weight: 700; font-size: 0.9rem;
+    }
+    .back-link:hover { color: var(--accent); }
+    .top-tools { display: flex; align-items: center; gap: 8px; }
+    .pill-btn {
+      padding: 7px 13px; border-radius: 99px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--ink); font-size: 0.8rem; font-weight: 700;
+      cursor: pointer; transition: border-color 0.2s;
+    }
+    .pill-btn:hover { border-color: var(--accent); }
+
+    /* Header */
+    .hero { padding: 34px 0 24px; }
+    .eyebrow {
+      font-family: "IBM Plex Mono", monospace; font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px;
+    }
+    h1 {
+      font-family: "Space Grotesk", sans-serif; font-size: clamp(1.7rem, 3.3vw, 2.35rem);
+      line-height: 1.15; margin-bottom: 10px;
+    }
+    .lead { color: var(--muted); max-width: 62ch; font-size: 0.95rem; }
+
+    /* Main 2-Col Notebook Layout */
+    .grid {
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px; align-items: start;
+    }
+
+    /* Authentic Notepad Card */
+    .notepad {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.08);
+    }
+    .notepad-spiral {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 14px 20px;
+      background: var(--surface-2);
+      border-bottom: 2px solid var(--accent);
+    }
+    .spiral-rings { display: flex; gap: 8px; }
+    .spiral-rings span {
+      width: 11px; height: 11px; border-radius: 50%;
+      background: var(--bg); border: 2px solid var(--border);
+    }
+    .notepad-tag {
+      font-family: "IBM Plex Mono", monospace; font-size: 0.72rem; font-weight: 600; color: var(--muted);
+    }
+    .notepad-body { padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 16px; }
+
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 0.82rem; font-weight: 700; color: var(--ink); }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 10px 13px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--ink);
+      font-size: 0.9rem; outline: none; transition: border-color 0.2s;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); }
+
+    /* Lined Notebook Textarea */
+    .ruled-textarea {
+      min-height: 150px; resize: vertical; line-height: 28px;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 27px,
+        var(--line) 27px,
+        var(--line) 28px
+      );
+      background-attachment: local;
+      padding-top: 6px !important;
+    }
+
+    /* Interactive Star Picker */
+    .stars-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .stars { display: inline-flex; gap: 4px; }
+    .star-btn {
+      background: none; border: 0; font-size: 1.75rem; line-height: 1;
+      color: var(--border); cursor: pointer; transition: transform 0.12s, color 0.12s;
+      padding: 2px;
+    }
+    .star-btn.on { color: var(--gold); }
+    .star-btn:hover { transform: scale(1.16); }
+    .star-label {
+      font-family: "IBM Plex Mono", monospace; font-size: 0.78rem; font-weight: 600;
+      color: var(--accent); padding: 3px 10px; border-radius: 99px; background: var(--accent-soft);
+    }
+
+    /* Category Chips */
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cat-chip {
+      padding: 7px 13px; border-radius: 99px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--muted); font-size: 0.8rem; font-weight: 600;
+      cursor: pointer; transition: all 0.15s;
+    }
+    .cat-chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .submit-btn {
+      width: 100%; padding: 13px 18px; border-radius: 12px; border: 0;
+      background: var(--accent); color: #fff; font-size: 0.95rem; font-weight: 700;
+      cursor: pointer; transition: filter 0.15s, transform 0.15s;
+    }
+    .submit-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .submit-btn:disabled { opacity: 0.65; cursor: wait; }
+
+    .status-box {
+      display: none; padding: 12px 14px; border-radius: 10px; font-size: 0.86rem; font-weight: 600;
+    }
+    .status-box.ok { display: block; background: rgba(16, 185, 129, 0.14); color: #059669; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .status-box.err { display: block; background: rgba(239, 68, 68, 0.14); color: #dc2626; border: 1px solid rgba(239, 68, 68, 0.3); }
+    [data-theme="dark"] .status-box.ok { color: #34d399; }
+    [data-theme="dark"] .status-box.err { color: #f87171; }
+
+    /* Right Panel: Saved Notes & Comparison Board */
+    .side-panel { display: flex; flex-direction: column; gap: 16px; }
+    .info-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px;
+    }
+    .info-card h2 { font-family: "Space Grotesk", sans-serif; font-size: 1.05rem; margin-bottom: 6px; }
+    .info-card p { font-size: 0.84rem; color: var(--muted); }
+    .stats-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px;
+    }
+    .stat-box {
+      padding: 10px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); text-align: center;
+    }
+    .stat-num { font-family: "IBM Plex Mono", monospace; font-size: 1.15rem; font-weight: 700; color: var(--accent); display: block; }
+    .stat-lbl { font-size: 0.7rem; color: var(--muted); }
+
+    .filter-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+    .mini-pill {
+      padding: 5px 10px; border-radius: 99px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--muted); font-size: 0.74rem; font-weight: 600; cursor: pointer;
+    }
+    .mini-pill.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+    .notes-list { display: flex; flex-direction: column; gap: 10px; max-height: 440px; overflow-y: auto; }
+    .note-item {
+      padding: 12px 14px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+    }
+    .note-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.76rem; margin-bottom: 5px; }
+    .note-game { font-family: "IBM Plex Mono", monospace; font-weight: 700; color: var(--accent); }
+    .note-stars { color: var(--gold); letter-spacing: 1px; }
+    .note-text { font-size: 0.85rem; color: var(--ink); white-space: pre-wrap; margin-bottom: 6px; }
+    .note-meta { font-size: 0.72rem; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
+    .empty-notes { text-align: center; padding: 26px 12px; font-size: 0.84rem; color: var(--muted); }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: 1fr; }
+      .field-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="./index.html" class="back-link" id="backLink">&larr; Volver al Portafolio</a>
+      <div class="top-tools">
+        <button type="button" class="pill-btn" id="langToggle">EN</button>
+        <button type="button" class="pill-btn" id="themeToggle">&#9680;</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow" id="eyebrow">BLOC DE NOTAS Y RESEÑAS DE JUGADORES</div>
+      <h1 id="pageTitle">Deja tu reseña u opinión sobre mis juegos</h1>
+      <p class="lead" id="pageLead">
+        ¿Qué te gustó, qué nivel fue tu favorito o qué mejorarías? Escribe tu nota aquí — llega automáticamente al correo y panel de Orlando Vivas para leer y comparar todas las opiniones.
+      </p>
+    </section>
+
+    <div class="grid">
+      <!-- Automatic Netlify Forms Notepad -->
+      <section class="notepad">
+        <div class="notepad-spiral">
+          <div class="spiral-rings" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <span class="notepad-tag" id="notepadTag">AUTO-ENVÍO A ORLANDO · CERO ANUNCIOS</span>
+        </div>
+
+        <form
+          class="notepad-body"
+          id="reviewForm"
+          name="game-reviews"
+          method="POST"
+          data-netlify="true"
+          netlify-honeypot="bot-field"
+        >
+          <input type="hidden" name="form-name" value="game-reviews" />
+          <input type="hidden" name="subject" value="Nueva Reseña de Juego — %{formName} (#%{submissionId})" />
+          <input type="hidden" name="rating" id="ratingInput" value="5" />
+          <input type="hidden" name="category" id="categoryInput" value="Opinión general" />
+          <p class="sr-only">
+            <label>No llenar: <input name="bot-field" /></label>
+          </p>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="gameSelect" id="lblGame">Juego / App</label>
+              <select id="gameSelect" name="game" required>
+                <option value="Dead Night 3D">Dead Night 3D (Noche Muerta)</option>
+                <option value="Guerreros del Maíz / Warriors of Maize">Guerreros del Maíz / Warriors of Maize</option>
+                <option value="Harvest Valley Farm HD">Harvest Valley Farm HD</option>
+                <option value="The Goat vs The Legends 4K">The Goat vs The Legends 4K</option>
+                <option value="Highway Car Dodge Turbo HD">Highway Car Dodge Turbo HD</option>
+                <option value="Portafolio / Tiendas E-Commerce">Portafolio / Tiendas E-Commerce</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="deviceSelect" id="lblDevice">¿Dónde jugaste?</label>
+              <select id="deviceSelect" name="device">
+                <option value="Android Phone">Celular Android</option>
+                <option value="iPhone / iPad">iPhone / iPad</option>
+                <option value="Laptop / PC">Laptop / PC</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label id="lblRating">Calificación</label>
+            <div class="stars-wrap">
+              <div class="stars" id="starsGroup" role="radiogroup" aria-label="Rating">
+                <button type="button" class="star-btn on" data-star="1" aria-label="1 star">&#9733;</button>
+                <button type="button" class="star-btn on" data-star="2" aria-label="2 stars">&#9733;</button>
+                <button type="button" class="star-btn on" data-star="3" aria-label="3 stars">&#9733;</button>
+                <button type="button" class="star-btn on" data-star="4" aria-label="4 stars">&#9733;</button>
+                <button type="button" class="star-btn on" data-star="5" aria-label="5 stars">&#9733;</button>
+              </div>
+              <span class="star-label" id="starLabel">5 / 5 — ¡Excelente!</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label id="lblCat">Tipo de nota</label>
+            <div class="chips" id="catChips"></div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="playerName" id="lblName">Tu nombre o apodo</label>
+              <input type="text" id="playerName" name="player_name" required placeholder="Ej. Carlos / Player1" />
+            </div>
+            <div class="field">
+              <label for="playerEmail" id="lblEmail">Tu correo (opcional)</label>
+              <input type="email" id="playerEmail" name="email" placeholder="opcional@gmail.com" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="reviewNote" id="lblNote">Tu reseña, comentario o idea</label>
+            <textarea
+              id="reviewNote"
+              name="review_note"
+              class="ruled-textarea"
+              required
+              placeholder="Cuéntame qué te gustó, qué parte estuvo difícil o qué función nueva te gustaría ver..."
+            ></textarea>
+          </div>
+
+          <div class="status-box" id="statusBox" role="status" aria-live="polite"></div>
+
+          <button type="submit" class="submit-btn" id="submitBtn">
+            Enviar Reseña a Orlando &rarr;
+          </button>
+        </form>
+      </section>
+
+      <!-- Side Panel: Comparison & Saved History -->
+      <aside class="side-panel">
+        <div class="info-card">
+          <h2 id="sideTitle">Resumen y Comparación</h2>
+          <p id="sideDesc">
+            Cada reseña enviada aquí se entrega automáticamente a Orlando en Netlify Forms + correo electrónico, y también se guarda en tu historial local abajo.
+          </p>
+          <div class="stats-strip">
+            <div class="stat-box">
+              <span class="stat-num" id="statCount">0</span>
+              <span class="stat-lbl" id="lblStatCount">Enviadas</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num" id="statAvg">—</span>
+              <span class="stat-lbl" id="lblStatAvg">Promedio</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num">0</span>
+              <span class="stat-lbl" id="lblStatAds">Anuncios</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h2 id="historyTitle">Tus Notas Enviadas (Comparar por Juego)</h2>
+          <div class="filter-row" id="filterRow"></div>
+          <div class="notes-list" id="notesList"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+  (function () {
+    const NOTES_KEY = "ov_game_reviews_v1";
+    const qs = new URLSearchParams(location.search);
+    let lang = qs.get("lang") || localStorage.getItem("portfolio-lang") || "es";
+    if (lang !== "en" && lang !== "es") lang = "es";
+
+    const COPY = {
+      es: {
+        back: "← Volver al Portafolio",
+        langBtn: "EN",
+        eyebrow: "BLOC DE NOTAS Y RESEÑAS DE JUGADORES",
+        title: "Deja tu reseña u opinión sobre mis juegos",
+        lead: "¿Qué te gustó, qué nivel fue tu favorito o qué mejorarías? Escribe tu nota aquí — llega automáticamente al correo y panel de Orlando Vivas para leer y comparar todas las opiniones.",
+        tag: "AUTO-ENVÍO A ORLANDO · CERO ANUNCIOS",
+        lblGame: "Juego / App",
+        lblDevice: "¿Dónde jugaste?",
+        lblRating: "Calificación",
+        lblCat: "Tipo de nota",
+        lblName: "Tu nombre o apodo",
+        phName: "Ej. Carlos / Player1",
+        lblEmail: "Tu correo (opcional)",
+        lblNote: "Tu reseña, comentario o idea",
+        phNote: "Cuéntame qué te gustó, qué parte estuvo difícil o qué función nueva te gustaría ver...",
+        submit: "Enviar Reseña a Orlando →",
+        sending: "Enviando reseña...",
+        sentOk: "¡Gracias! Tu reseña fue enviada automáticamente a Orlando y guardada en tu bloc.",
+        sentLocal: "¡Guardada en tu bloc! (En modo local se guarda aquí; en orlandovivas.netlify.app llega directo al correo y panel de Orlando).",
+        sideTitle: "Resumen y Comparación",
+        sideDesc: "Cada reseña enviada aquí llega automáticamente a Orlando en Netlify Forms + correo electrónico para comparar todas las opiniones por juego.",
+        statCount: "Notas",
+        statAvg: "Promedio",
+        statAds: "Anuncios",
+        histTitle: "Notas Guardadas (Comparar por Juego)",
+        empty: "Todavía no has escrito una reseña. ¡Escribe la primera nota en el bloc!",
+        all: "Todos",
+        starLabels: {
+          1: "1 / 5 — Necesita mejoras",
+          2: "2 / 5 — Regular",
+          3: "3 / 5 — Bueno",
+          4: "4 / 5 — ¡Muy bueno!",
+          5: "5 / 5 — ¡Excelente!"
+        },
+        cats: ["Opinión general", "Controles", "Idea nueva", "Reportar error", "Dificultad"]
+      },
+      en: {
+        back: "← Back to Portfolio",
+        langBtn: "ES",
+        eyebrow: "PLAYER FEEDBACK & REVIEWS NOTEPAD",
+        title: "Leave your review or idea for my games",
+        lead: "Tell me what you loved, which level stood out, or what to improve! Your note is sent automatically to Orlando Vivas's inbox & review dashboard.",
+        tag: "AUTO-DELIVERED TO ORLANDO · ZERO ADS",
+        lblGame: "Game / App",
+        lblDevice: "Device played on",
+        lblRating: "Rating",
+        lblCat: "Note type",
+        lblName: "Your name or nickname",
+        phName: "e.g. Alex / Player1",
+        lblEmail: "Email (optional)",
+        lblNote: "Your review, feedback, or idea",
+        phNote: "Share what you enjoyed, controls feedback, bugs, or new levels/features you'd love to see...",
+        submit: "Send Review to Orlando →",
+        sending: "Sending review...",
+        sentOk: "Thank you! Your review was sent automatically to Orlando and saved in your notepad.",
+        sentLocal: "Saved in your notepad! (On live orlandovivas.netlify.app it delivers straight to Orlando's inbox & Netlify dashboard).",
+        sideTitle: "Summary & Comparison",
+        sideDesc: "Every submitted note is delivered automatically to Orlando via Netlify Forms + email so he can compare player feedback across games.",
+        statCount: "Notes",
+        statAvg: "Avg Rating",
+        statAds: "Ads",
+        histTitle: "Saved Notes (Compare by Game)",
+        empty: "No notes yet — write your first game review on the notepad!",
+        all: "All",
+        starLabels: {
+          1: "1 / 5 — Needs work",
+          2: "2 / 5 — Fair",
+          3: "3 / 5 — Good",
+          4: "4 / 5 — Great!",
+          5: "5 / 5 — Awesome!"
+        },
+        cats: ["General Review", "Controls", "New Idea", "Bug Report", "Difficulty"]
+      }
+    };
+
+    let rating = 5;
+    let selectedCatIdx = 0;
+    let activeFilter = "all";
+    let notes = [];
+    try { notes = JSON.parse(localStorage.getItem(NOTES_KEY) || "[]"); } catch (_) { notes = []; }
+
+    // Preselect game from ?game=...
+    const gParam = (qs.get("game") || "").toLowerCase();
+    const gameSelect = document.getElementById("gameSelect");
+    if (gParam.includes("guerreros") || gParam.includes("maize")) gameSelect.selectedIndex = 1;
+    else if (gParam.includes("harvest")) gameSelect.selectedIndex = 2;
+    else if (gParam.includes("goat")) gameSelect.selectedIndex = 3;
+    else if (gParam.includes("car")) gameSelect.selectedIndex = 4;
+    else if (gParam.includes("dead") || gParam.includes("noche")) gameSelect.selectedIndex = 0;
+
+    function esc(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function renderStars() {
+      const c = COPY[lang];
+      document.getElementById("ratingInput").value = String(rating);
+      document.getElementById("starLabel").textContent = c.starLabels[rating];
+      document.querySelectorAll("#starsGroup .star-btn").forEach(btn => {
+        btn.classList.toggle("on", Number(btn.dataset.star) <= rating);
+      });
+    }
+
+    function renderCats() {
+      const cats = COPY[lang].cats;
+      const wrap = document.getElementById("catChips");
+      document.getElementById("categoryInput").value = cats[selectedCatIdx] || cats[0];
+      wrap.innerHTML = cats.map((label, idx) =>
+        `<button type="button" class="cat-chip ${idx === selectedCatIdx ? "active" : ""}" data-cidx="${idx}">${esc(label)}</button>`
+      ).join("");
+      wrap.querySelectorAll("[data-cidx]").forEach(b => {
+        b.onclick = () => { selectedCatIdx = Number(b.dataset.cidx); renderCats(); };
+      });
+    }
+
+    function renderNotes() {
+      const c = COPY[lang];
+      document.getElementById("statCount").textContent = String(notes.length);
+      document.getElementById("statAvg").textContent = notes.length
+        ? (notes.reduce((s, n) => s + Number(n.rating || 5), 0) / notes.length).toFixed(1) + "★"
+        : "—";
+
+      const games = ["all", "Dead Night 3D", "Guerreros del Maíz / Warriors of Maize"];
+      const fRow = document.getElementById("filterRow");
+      fRow.innerHTML = games.map(g => {
+        const lbl = g === "all" ? c.all : (g.startsWith("Guerreros") ? "Guerreros del Maíz" : g);
+        return `<button type="button" class="mini-pill ${activeFilter === g ? "active" : ""}" data-fg="${esc(g)}">${esc(lbl)}</button>`;
+      }).join("");
+      fRow.querySelectorAll("[data-fg]").forEach(b => {
+        b.onclick = () => { activeFilter = b.dataset.fg; renderNotes(); };
+      });
+
+      const list = activeFilter === "all" ? notes : notes.filter(n => n.game === activeFilter);
+      const wrap = document.getElementById("notesList");
+      if (!list.length) {
+        wrap.innerHTML = `<div class="empty-notes">${esc(c.empty)}</div>`;
+        return;
+      }
+      wrap.innerHTML = list.map(n => `
+        <article class="note-item">
+          <div class="note-head">
+            <span class="note-game">${esc(n.game)}</span>
+            <span class="note-stars">${"★".repeat(Number(n.rating || 5))}${"☆".repeat(5 - Number(n.rating || 5))}</span>
+          </div>
+          <div class="note-text">${esc(n.note)}</div>
+          <div class="note-meta">
+            <span>${esc(n.name)} · ${esc(n.category)}</span>
+            <span>${esc(n.date)}</span>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function applyLang() {
+      const c = COPY[lang];
+      document.documentElement.lang = lang;
+      document.getElementById("backLink").textContent = c.back;
+      document.getElementById("langToggle").textContent = c.langBtn;
+      document.getElementById("eyebrow").textContent = c.eyebrow;
+      document.getElementById("pageTitle").textContent = c.title;
+      document.getElementById("pageLead").textContent = c.lead;
+      document.getElementById("notepadTag").textContent = c.tag;
+      document.getElementById("lblGame").textContent = c.lblGame;
+      document.getElementById("lblDevice").textContent = c.lblDevice;
+      document.getElementById("lblRating").textContent = c.lblRating;
+      document.getElementById("lblCat").textContent = c.lblCat;
+      document.getElementById("lblName").textContent = c.lblName;
+      document.getElementById("playerName").placeholder = c.phName;
+      document.getElementById("lblEmail").textContent = c.lblEmail;
+      document.getElementById("lblNote").textContent = c.lblNote;
+      document.getElementById("reviewNote").placeholder = c.phNote;
+      document.getElementById("submitBtn").textContent = c.submit;
+      document.getElementById("sideTitle").textContent = c.sideTitle;
+      document.getElementById("sideDesc").textContent = c.sideDesc;
+      document.getElementById("lblStatCount").textContent = c.statCount;
+      document.getElementById("lblStatAvg").textContent = c.statAvg;
+      document.getElementById("lblStatAds").textContent = c.statAds;
+      document.getElementById("historyTitle").textContent = c.histTitle;
+      renderStars();
+      renderCats();
+      renderNotes();
+    }
+
+    document.querySelectorAll("#starsGroup .star-btn").forEach(btn => {
+      btn.addEventListener("click", () => { rating = Number(btn.dataset.star); renderStars(); });
+    });
+    document.getElementById("langToggle").addEventListener("click", () => {
+      lang = lang === "es" ? "en" : "es";
+      localStorage.setItem("portfolio-lang", lang);
+      applyLang();
+    });
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme") || "light";
+      const next = cur === "light" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("ov-theme-v2", next);
+    });
+
+    document.getElementById("reviewForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const c = COPY[lang];
+      const form = e.target;
+      const btn = document.getElementById("submitBtn");
+      const status = document.getElementById("statusBox");
+      btn.disabled = true;
+      btn.textContent = c.sending;
+
+      const entry = {
+        game: document.getElementById("gameSelect").value,
+        device: document.getElementById("deviceSelect").value,
+        rating,
+        category: document.getElementById("categoryInput").value,
+        name: document.getElementById("playerName").value.trim(),
+        note: document.getElementById("reviewNote").value.trim(),
+        date: new Date().toLocaleDateString()
+      };
+
+      const isLocal = location.protocol === "file:" || location.hostname === "localhost" || location.hostname === "127.0.0.1";
+      let remoteOk = false;
+
+      if (!isLocal) {
+        try {
+          const res = await fetch("/reviews.html", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: new URLSearchParams(new FormData(form)).toString()
+          });
+          remoteOk = res.ok;
+        } catch (_) {
+          remoteOk = false;
+        }
+      }
+
+      notes.unshift(entry);
+      try { localStorage.setItem(NOTES_KEY, JSON.stringify(notes.slice(0, 50))); } catch (_) {}
+      renderNotes();
+
+      status.className = "status-box ok";
+      status.textContent = isLocal ? c.sentLocal : (remoteOk ? c.sentOk : c.sentLocal);
+
+      document.getElementById("reviewNote").value = "";
+      btn.disabled = false;
+      btn.textContent = c.submit;
+    });
+
+    applyLang();
+  })();
+  </script>
+</body>
+</html>

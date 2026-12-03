@@ -12,6 +12,7 @@
       "a11y.skip": "Skip to content",
       "nav.apps": "Android Apps",
       "nav.folders": "Folders",
+      "nav.reviews": "Reviews",
       "nav.games": "Games",
       "nav.about": "About",
       "nav.contact": "Contact",
@@ -85,6 +86,7 @@
       "a11y.skip": "Ir al contenido",
       "nav.apps": "Apps Android",
       "nav.folders": "Carpetas",
+      "nav.reviews": "Reseñas",
       "nav.games": "Juegos",
       "nav.about": "Sobre mí",
       "nav.contact": "Contacto",
@@ -294,6 +296,9 @@
               </button>
               <a href="${escapeAttr(app.apkUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-solid">
                 ${escapeHtml(copy.apkBtn)} &nearr;
+              </a>
+              <a href="${escapeAttr(app.reviewUrl || './reviews.html')}" class="btn btn-sm btn-outline">
+                ${escapeHtml(copy.reviewBtn || 'Reviews')}
               </a>
               <a href="${escapeAttr(app.privacyUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
                 ${escapeHtml(copy.privacyBtn)}

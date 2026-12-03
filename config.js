@@ -99,6 +99,7 @@ window.PORTFOLIO_CONFIG = {
       version: "v1.0.0",
       icon: "./assets/previews/app-dead-night-icon.png",
       apkUrl: "https://drive.google.com/file/d/1p6PTgbT747sMk_elrh6uLBqoHza4739C/view?usp=drivesdk",
+      reviewUrl: "./reviews.html?game=dead-night",
       privacyUrl: "./dead-night-privacy.html",
       en: {
         title: "Dead Night 3D",
@@ -108,6 +109,7 @@ window.PORTFOLIO_CONFIG = {
         highlights: ["Auto-Save Checkpoint", "Zero Ads & Offline", "Android Kotlin + Three.js"],
         playBtn: "Play Web Demo",
         apkBtn: "Download Android APK",
+        reviewBtn: "Leave Review",
         privacyBtn: "Privacy Policy",
       },
       es: {
@@ -118,6 +120,7 @@ window.PORTFOLIO_CONFIG = {
         highlights: ["Guardado Automático", "Cero Anuncios y Offline", "Android Kotlin + Three.js"],
         playBtn: "Jugar en Web",
         apkBtn: "Descargar APK Android",
+        reviewBtn: "Dejar Reseña",
         privacyBtn: "Privacidad",
       },
     },
@@ -128,6 +131,7 @@ window.PORTFOLIO_CONFIG = {
       version: "v1.0.0",
       icon: "./assets/previews/app-guerreros-icon.png",
       apkUrl: "https://drive.google.com/file/d/17FGcRprhjJzzvobgfrnxx8912r-Y0ZZK/view?usp=drivesdk",
+      reviewUrl: "./reviews.html?game=guerreros-del-maiz",
       privacyUrl: "./guerreros-privacy.html",
       en: {
         title: "Warriors of Maize (Guerreros del Maíz)",
@@ -137,6 +141,7 @@ window.PORTFOLIO_CONFIG = {
         highlights: ["Bilingual EN / ES", "Auto-Save Checkpoint", "Zero Ads & Offline"],
         playBtn: "Play Web Demo",
         apkBtn: "Download Android APK",
+        reviewBtn: "Leave Review",
         privacyBtn: "Privacy Policy",
       },
       es: {
@@ -147,6 +152,7 @@ window.PORTFOLIO_CONFIG = {
         highlights: ["Bilingüe ES / EN", "Guardado Automático", "Cero Anuncios y Offline"],
         playBtn: "Jugar en Web",
         apkBtn: "Descargar APK Android",
+        reviewBtn: "Dejar Reseña",
         privacyBtn: "Privacidad",
       },
     },
