@@ -3,16 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MedCare Clinic — Appointments & Co-Pay Dashboard</title>
+  <title>MedCare Clinic — Full-Stack C# .NET 10 + SQL Dashboard</title>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    :root { --bg: #f1f5f9; --card: #ffffff; --line: #e2e8f0; --ink: #0f172a; --muted: #64748b; --teal: #0f766e; --blue: #2563eb; --amber: #d97706; }
+    :root { --bg: #f1f5f9; --card: #ffffff; --line: #e2e8f0; --ink: #0f172a; --muted: #64748b; --teal: #0f766e; --blue: #2563eb; --amber: #d97706; --red: #dc2626; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { background: var(--bg); color: var(--ink); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; padding: 20px; }
     .app { max-width: 1120px; margin: 0 auto; display: grid; gap: 18px; }
     .top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-    .top h1 { font-size: 1.4rem; display: flex; align-items: center; gap: 10px; }
+    .top h1 { font-size: 1.4rem; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .badge { font-size: 0.72rem; background: #ccfbf1; color: var(--teal); padding: 4px 10px; border-radius: 999px; font-weight: 800; }
+    .top-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .api-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px;
+      font-size: 0.74rem; font-weight: 700; text-decoration: none; border: 1px solid var(--line);
+      background: #fff; color: var(--muted); transition: all .2s;
+    }
+    .api-pill.live { background: #ecfdf5; border-color: #86efac; color: #15803d; }
+    .api-pill.offline { background: #fef3c7; border-color: #fcd34d; color: #92400e; }
+    .api-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
     .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
     .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
     .kpi small { color: var(--muted); font-size: 0.74rem; font-weight: 700; text-transform: uppercase; }
@@ -21,6 +30,7 @@
     .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
     .card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
     .card-head h2 { font-size: 1.05rem; }
+    .head-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
     select, input {
       padding: 8px 11px; border: 1px solid var(--line); border-radius: 9px; font: inherit; font-size: 0.86rem; background: #fff;
     }
@@ -33,18 +43,26 @@
     .st-Completed { background: #dcfce7; color: #15803d; }
     .btn-xs { padding: 5px 9px; border-radius: 7px; border: 1px solid var(--line); background: #f8fafc; font: inherit; font-size: 0.75rem; font-weight: 700; cursor: pointer; }
     .btn-xs.pay { background: #ecfdf5; border-color: #86efac; color: #15803d; }
+    .btn-xs.del { background: #fef2f2; border-color: #fecaca; color: var(--red); }
     .btn-xs:hover { filter: brightness(0.95); }
     form.book { display: grid; gap: 10px; }
     form.book label { font-size: 0.76rem; font-weight: 700; color: var(--muted); display: grid; gap: 4px; }
     .submit-btn { padding: 11px; border: 0; border-radius: 10px; background: var(--teal); color: #fff; font: inherit; font-weight: 800; cursor: pointer; margin-top: 4px; }
+    .submit-btn:disabled { opacity: .6; cursor: wait; }
+    .toast { font-size: 0.78rem; color: var(--teal); font-weight: 700; min-height: 18px; }
     @media (max-width: 840px) { .kpis { grid-template-columns: repeat(2, 1fr); } .grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <div class="app">
     <div class="top">
-      <h1>🏥 MedCare Clinic Dashboard <span class="badge">APPOINTMENTS &amp; CO-PAYS</span></h1>
-      <span style="font-size:0.84rem;color:#64748b;font-weight:600">Springfield Medical Center · Live Schedule</span>
+      <h1>🏥 MedCare Clinic Dashboard <span class="badge">FULL-STACK · C# .NET 10 + SQL</span></h1>
+      <div class="top-right">
+        <a id="apiBadge" class="api-pill" href="#" target="_blank" rel="noopener">
+          <span class="api-dot"></span><span id="apiText">Connecting to Azure .NET 10 API…</span>
+        </a>
+        <button type="button" id="syncBtn" class="btn-xs" title="Reload from SQL database">↻ Sync SQL</button>
+      </div>
     </div>
 
     <section class="kpis">
@@ -58,12 +76,14 @@
       <section class="card">
         <div class="card-head">
           <h2>Patient Schedule</h2>
-          <select id="docFilter">
-            <option value="All">All Doctors</option>
-            <option value="Dr. Elena Morales">Dr. Elena Morales (Pediatrics)</option>
-            <option value="Dr. Marcus Chen">Dr. Marcus Chen (Cardiology)</option>
-            <option value="Dr. Sofia Patel">Dr. Sofia Patel (General)</option>
-          </select>
+          <div class="head-controls">
+            <select id="docFilter">
+              <option value="All">All Doctors</option>
+              <option value="Dr. Elena Morales">Dr. Elena Morales (Pediatrics)</option>
+              <option value="Dr. Marcus Chen">Dr. Marcus Chen (Cardiology)</option>
+              <option value="Dr. Sofia Patel">Dr. Sofia Patel (General)</option>
+            </select>
+          </div>
         </div>
         <div style="overflow-x:auto">
           <table>
@@ -92,23 +112,45 @@
           </label>
           <label>Visit Reason <input type="text" id="pReason" required placeholder="Annual checkup / Follow-up" /></label>
           <label>Co-Pay Amount ($) <input type="number" id="pCopay" value="35" min="0" max="500" required /></label>
-          <button type="submit" class="submit-btn">+ Schedule Appointment</button>
+          <button type="submit" id="bookSubmit" class="submit-btn">+ Schedule Appointment</button>
+          <div id="bookToast" class="toast"></div>
         </form>
       </aside>
     </div>
   </div>
 
+  <script src="../../assets/cloud-api.js"></script>
   <script>
-    const appointments = [
+    const API_BASE = window.ORLANDO_CLOUD_API || 'http://127.0.0.1:5080';
+    const FALLBACK_APPOINTMENTS = [
       { id: 1, time: '09:00 AM', patient: 'Lucia Navarro', doctor: 'Dr. Elena Morales', reason: 'Pediatric Wellness', status: 'Completed', copay: 30, paid: true },
       { id: 2, time: '10:15 AM', patient: 'David Kim', doctor: 'Dr. Marcus Chen', reason: 'EKG Follow-up', status: 'CheckedIn', copay: 50, paid: true },
       { id: 3, time: '11:30 AM', patient: 'Ana Gutierrez', doctor: 'Dr. Sofia Patel', reason: 'Lab Review', status: 'Scheduled', copay: 25, paid: false },
       { id: 4, time: '01:45 PM', patient: 'Robert Miller', doctor: 'Dr. Marcus Chen', reason: 'Blood Pressure Check', status: 'Scheduled', copay: 45, paid: false },
     ];
-    let nextId = 5;
+
+    let appointments = [...FALLBACK_APPOINTMENTS];
+    let apiOnline = false;
+    let nextLocalId = 100;
 
     const docFilter = document.getElementById('docFilter');
     const apptBody = document.getElementById('apptBody');
+    const apiBadge = document.getElementById('apiBadge');
+    const apiText = document.getElementById('apiText');
+    const bookToast = document.getElementById('bookToast');
+
+    apiBadge.href = window.ORLANDO_API_DOCS || `${API_BASE}/swagger`;
+
+    function setApiStatus(online, label) {
+      apiOnline = online;
+      apiBadge.classList.toggle('live', online);
+      apiBadge.classList.toggle('offline', !online);
+      apiText.textContent = label;
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
 
     function render() {
       const f = docFilter.value;
@@ -117,56 +159,139 @@
       document.getElementById('kpiTotal').textContent = appointments.length;
       document.getElementById('kpiWaiting').textContent = appointments.filter((a) => a.status === 'CheckedIn').length;
       document.getElementById('kpiDone').textContent = appointments.filter((a) => a.status === 'Completed').length;
-      const rev = appointments.filter((a) => a.paid).reduce((s, a) => s + a.copay, 0);
-      document.getElementById('kpiRev').textContent = `$${rev}`;
+      const rev = appointments.filter((a) => a.paid).reduce((s, a) => s + Number(a.copay), 0);
+      document.getElementById('kpiRev').textContent = `$${rev.toFixed(0)}`;
 
       apptBody.innerHTML = list.map((a) => `
         <tr>
-          <td><strong>${a.time}</strong></td>
-          <td><div><strong>${a.patient}</strong></div><div style="font-size:.74rem;color:#64748b">${a.reason}</div></td>
-          <td>${a.doctor}</td>
-          <td><span class="pill st-${a.status}">${a.status === 'CheckedIn' ? 'Checked-In' : a.status}</span></td>
-          <td>${a.paid ? `<strong style="color:#15803d">$${a.copay} Paid</strong>` : `<span style="color:#b45309">$${a.copay} Due</span>`}</td>
+          <td><strong>${escapeHtml(a.time)}</strong></td>
+          <td><div><strong>${escapeHtml(a.patient)}</strong></div><div style="font-size:.74rem;color:#64748b">${escapeHtml(a.reason)}</div></td>
+          <td>${escapeHtml(a.doctor)}</td>
+          <td><span class="pill st-${escapeHtml(a.status)}">${a.status === 'CheckedIn' ? 'Checked-In' : escapeHtml(a.status)}</span></td>
+          <td>${a.paid ? `<strong style="color:#15803d">$${Number(a.copay)} Paid</strong>` : `<span style="color:#b45309">$${Number(a.copay)} Due</span>`}</td>
           <td style="white-space:nowrap">
             <button type="button" class="btn-xs" data-next="${a.id}">${a.status === 'Scheduled' ? 'Check In' : a.status === 'CheckedIn' ? 'Complete' : 'Done ✓'}</button>
-            ${a.paid ? '' : `<button type="button" class="btn-xs pay" data-pay="${a.id}">Pay $${a.copay}</button>`}
+            ${a.paid ? '' : `<button type="button" class="btn-xs pay" data-pay="${a.id}">Pay $${Number(a.copay)}</button>`}
+            <button type="button" class="btn-xs del" data-del="${a.id}" title="Delete appointment">✕</button>
           </td>
         </tr>`).join('');
     }
 
-    apptBody.addEventListener('click', (e) => {
-      const n = e.target.closest('[data-next]'), p = e.target.closest('[data-pay]');
-      if (n) {
-        const a = appointments.find((x) => x.id === Number(n.dataset.next));
-        if (a.status === 'Scheduled') a.status = 'CheckedIn';
-        else if (a.status === 'CheckedIn') a.status = 'Completed';
-      }
-      if (p) {
-        const a = appointments.find((x) => x.id === Number(p.dataset.pay));
-        a.paid = true;
+    async function loadFromApi() {
+      try {
+        const res = await fetch(`${API_BASE}/api/clinic/appointments`, { signal: AbortSignal.timeout(8000) });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        appointments = await res.json();
+        const isAzure = API_BASE.includes('azurewebsites.net');
+        setApiStatus(true, isAzure ? 'Azure .NET 10 API · Live SQL (Swagger)' : 'Local .NET 10 API · Live SQL (Swagger)');
+      } catch {
+        setApiStatus(false, 'Offline Demo Mode (API waking up / local fallback)');
       }
       render();
+    }
+
+    apptBody.addEventListener('click', async (e) => {
+      const n = e.target.closest('[data-next]');
+      const p = e.target.closest('[data-pay]');
+      const d = e.target.closest('[data-del]');
+
+      if (n) {
+        const id = Number(n.dataset.next);
+        if (apiOnline) {
+          try {
+            const res = await fetch(`${API_BASE}/api/clinic/appointments/${id}/advance`, { method: 'PATCH' });
+            if (res.ok) {
+              const updated = await res.json();
+              appointments = appointments.map((x) => (x.id === id ? updated : x));
+              render();
+              return;
+            }
+          } catch {}
+        }
+        const a = appointments.find((x) => x.id === id);
+        if (a?.status === 'Scheduled') a.status = 'CheckedIn';
+        else if (a?.status === 'CheckedIn') a.status = 'Completed';
+        render();
+      }
+
+      if (p) {
+        const id = Number(p.dataset.pay);
+        if (apiOnline) {
+          try {
+            const res = await fetch(`${API_BASE}/api/clinic/appointments/${id}/pay`, { method: 'PATCH' });
+            if (res.ok) {
+              const updated = await res.json();
+              appointments = appointments.map((x) => (x.id === id ? updated : x));
+              render();
+              return;
+            }
+          } catch {}
+        }
+        const a = appointments.find((x) => x.id === id);
+        if (a) a.paid = true;
+        render();
+      }
+
+      if (d) {
+        const id = Number(d.dataset.del);
+        if (apiOnline) {
+          try {
+            const res = await fetch(`${API_BASE}/api/clinic/appointments/${id}`, { method: 'DELETE' });
+            if (res.ok) {
+              appointments = appointments.filter((x) => x.id !== id);
+              render();
+              return;
+            }
+          } catch {}
+        }
+        appointments = appointments.filter((x) => x.id !== id);
+        render();
+      }
     });
 
-    document.getElementById('bookForm').addEventListener('submit', (e) => {
+    document.getElementById('bookForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      appointments.push({
-        id: nextId++,
+      const submitBtn = document.getElementById('bookSubmit');
+      const payload = {
         time: document.getElementById('pTime').value,
         patient: document.getElementById('pName').value.trim(),
         doctor: document.getElementById('pDoc').value,
         reason: document.getElementById('pReason').value.trim(),
-        status: 'Scheduled',
         copay: Number(document.getElementById('pCopay').value),
-        paid: false,
-      });
-      e.target.reset();
-      document.getElementById('pCopay').value = 35;
-      render();
+      };
+
+      submitBtn.disabled = true;
+      bookToast.textContent = '';
+      try {
+        if (apiOnline) {
+          const res = await fetch(`${API_BASE}/api/clinic/appointments`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          if (!res.ok) throw new Error('API validation failed');
+          const created = await res.json();
+          appointments.push(created);
+          bookToast.textContent = `✓ Saved to SQL database (ID #${created.id})`;
+        } else {
+          appointments.push({ id: nextLocalId++, ...payload, status: 'Scheduled', paid: false });
+          bookToast.textContent = '✓ Saved locally (demo mode)';
+        }
+        e.target.reset();
+        document.getElementById('pCopay').value = 35;
+        render();
+      } catch {
+        appointments.push({ id: nextLocalId++, ...payload, status: 'Scheduled', paid: false });
+        bookToast.textContent = '✓ Saved locally (API fallback)';
+        render();
+      } finally {
+        submitBtn.disabled = false;
+      }
     });
 
+    document.getElementById('syncBtn').addEventListener('click', loadFromApi);
     docFilter.addEventListener('change', render);
-    render();
+    loadFromApi();
   </script>
 </body>
 </html>

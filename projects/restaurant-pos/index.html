@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sabor & Brasa — Restaurant Menu & Payment POS</title>
+  <title>Sabor &amp; Brasa — Full-Stack C# .NET 10 + SQL Restaurant POS</title>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
   <style>
     :root { --bg: #f6f3ed; --card: #ffffff; --line: #e4ddd2; --ink: #1a1816; --muted: #6b655c; --accent: #c2410c; --ok: #15803d; }
@@ -13,8 +13,17 @@
       background: #1a1816; color: #f6f3ed; padding: 15px 22px;
       display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
-    .brand { font-family: 'Space Grotesk', sans-serif; font-size: 1.3rem; font-weight: 700; }
+    .brand { font-family: 'Space Grotesk', sans-serif; font-size: 1.25rem; font-weight: 700; }
     .brand span { color: #fb923c; }
+    .header-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .api-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px;
+      font-size: 0.74rem; font-weight: 700; text-decoration: none; border: 1px solid #47413c;
+      background: #2d2926; color: #d6d3d1;
+    }
+    .api-pill.live { background: #052e16; border-color: #22c55e; color: #86efac; }
+    .api-pill.offline { background: #451a03; border-color: #f59e0b; color: #fde68a; }
+    .api-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
     .table-select { display: flex; align-items: center; gap: 8px; font-size: 0.84rem; }
     .table-select select { background: #2d2926; color: #fff; border: 1px solid #47413c; padding: 6px 12px; border-radius: 8px; font: inherit; }
     .layout { max-width: 1140px; margin: 0 auto; padding: 20px; display: grid; grid-template-columns: 1.5fr 1fr; gap: 20px; align-items: start; }
@@ -33,10 +42,11 @@
     .dish p { font-size: 0.78rem; color: var(--muted); line-height: 1.35; }
     .add-btn { width: 100%; padding: 8px; border-radius: 9px; border: 1px solid var(--line); background: #faf7f2; font: inherit; font-weight: 700; cursor: pointer; }
     .add-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .pos { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; position: sticky; top: 18px; }
+    .right-col { display: grid; gap: 16px; position: sticky; top: 18px; }
+    .pos { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
     .pos h2 { font-size: 1.1rem; margin-bottom: 4px; }
     .pos-sub { color: var(--muted); font-size: 0.8rem; margin-bottom: 12px; }
-    .cart-list { display: grid; gap: 8px; max-height: 230px; overflow-y: auto; padding-right: 4px; margin-bottom: 12px; }
+    .cart-list { display: grid; gap: 8px; max-height: 220px; overflow-y: auto; padding-right: 4px; margin-bottom: 12px; }
     .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 10px; background: #faf7f2; border-radius: 10px; font-size: 0.84rem; }
     .qty-ctrl { display: flex; align-items: center; gap: 6px; }
     .qty-ctrl button { width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--line); background: #fff; font-weight: 800; cursor: pointer; }
@@ -55,19 +65,32 @@
     }
     .checkout-btn:disabled { opacity: .45; cursor: not-allowed; }
     .receipt { margin-top: 12px; padding: 12px; border-radius: 10px; background: #ecfdf5; border: 1px solid #86efac; color: #14532d; font-size: 0.82rem; line-height: 1.45; }
-    @media (max-width: 820px) { .layout { grid-template-columns: 1fr; } }
+    .sql-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .sql-rev { font-size: 0.8rem; font-weight: 800; color: var(--ok); background: #ecfdf5; padding: 3px 9px; border-radius: 999px; }
+    .order-list { display: grid; gap: 8px; max-height: 220px; overflow-y: auto; }
+    .order-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 8px 10px; background: #faf7f2; border: 1px solid var(--line); border-radius: 10px; font-size: 0.8rem;
+    }
+    .void-btn { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; border-radius: 6px; padding: 3px 7px; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
+    @media (max-width: 820px) { .layout { grid-template-columns: 1fr; } .right-col { position: static; } }
   </style>
 </head>
 <body>
   <header>
-    <div class="brand">Sabor <span>&amp; Brasa</span> · Kitchen &amp; Payment POS</div>
-    <div class="table-select">
-      <label for="tableSel">Active Table:</label>
-      <select id="tableSel">
-        <option>Table 1 — Patio</option><option>Table 2 — Window</option>
-        <option>Table 3 — Main Hall</option><option>Table 4 — VIP Booth</option>
-        <option>Takeout / Counter</option>
-      </select>
+    <div class="brand">Sabor <span>&amp; Brasa</span> · Full-Stack .NET 10 POS</div>
+    <div class="header-right">
+      <a id="apiBadge" class="api-pill" href="#" target="_blank" rel="noopener">
+        <span class="api-dot"></span><span id="apiText">Connecting to Azure .NET 10 API…</span>
+      </a>
+      <div class="table-select">
+        <label for="tableSel">Table:</label>
+        <select id="tableSel">
+          <option>Table 1 — Patio</option><option>Table 2 — Window</option>
+          <option>Table 3 — Main Hall</option><option>Table 4 — VIP Booth</option>
+          <option>Takeout / Counter</option>
+        </select>
+      </div>
     </div>
   </header>
 
@@ -77,38 +100,52 @@
       <div class="menu-grid" id="menuGrid"></div>
     </section>
 
-    <aside class="pos">
-      <h2>Order Ticket</h2>
-      <p class="pos-sub" id="posTable">Table 1 — Patio · Open Check</p>
-      <div class="cart-list" id="cartList"></div>
+    <div class="right-col">
+      <aside class="pos">
+        <h2>Order Ticket</h2>
+        <p class="pos-sub" id="posTable">Table 1 — Patio · Open Check</p>
+        <div class="cart-list" id="cartList"></div>
 
-      <label style="font-size:0.76rem;color:#6b655c;font-weight:700">TIP GRATUITY</label>
-      <div class="tip-row" id="tipRow">
-        <button type="button" class="tip-btn" data-tip="0">0%</button>
-        <button type="button" class="tip-btn" data-tip="0.15">15%</button>
-        <button type="button" class="tip-btn on" data-tip="0.18">18%</button>
-        <button type="button" class="tip-btn" data-tip="0.20">20%</button>
-      </div>
+        <label style="font-size:0.76rem;color:#6b655c;font-weight:700">TIP GRATUITY</label>
+        <div class="tip-row" id="tipRow">
+          <button type="button" class="tip-btn" data-tip="0">0%</button>
+          <button type="button" class="tip-btn" data-tip="0.15">15%</button>
+          <button type="button" class="tip-btn on" data-tip="0.18">18%</button>
+          <button type="button" class="tip-btn" data-tip="0.20">20%</button>
+        </div>
 
-      <div class="pay-methods" id="payMethods">
-        <button type="button" class="pm-btn on" data-pm="Card (Tap / Chip)">💳 Card (Tap)</button>
-        <button type="button" class="pm-btn" data-pm="Cash">💵 Cash</button>
-      </div>
+        <div class="pay-methods" id="payMethods">
+          <button type="button" class="pm-btn on" data-pm="Card (Tap / Chip)">💳 Card (Tap)</button>
+          <button type="button" class="pm-btn" data-pm="Cash">💵 Cash</button>
+        </div>
 
-      <div class="totals">
-        <div class="t-row"><span>Subtotal</span><span id="subVal">$0.00</span></div>
-        <div class="t-row"><span>VA Meals Tax (6%)</span><span id="taxVal">$0.00</span></div>
-        <div class="t-row"><span>Tip</span><span id="tipVal">$0.00</span></div>
-        <div class="t-row big"><span>Total to Pay</span><span id="totVal">$0.00</span></div>
-      </div>
+        <div class="totals">
+          <div class="t-row"><span>Subtotal</span><span id="subVal">$0.00</span></div>
+          <div class="t-row"><span>VA Meals Tax (6%)</span><span id="taxVal">$0.00</span></div>
+          <div class="t-row"><span>Tip</span><span id="tipVal">$0.00</span></div>
+          <div class="t-row big"><span>Total to Pay</span><span id="totVal">$0.00</span></div>
+        </div>
 
-      <button type="button" class="checkout-btn" id="payBtn" disabled>Charge &amp; Print Receipt</button>
-      <div class="receipt" id="receiptBox" hidden></div>
-    </aside>
+        <button type="button" class="checkout-btn" id="payBtn" disabled>Charge &amp; Save to SQL</button>
+        <div class="receipt" id="receiptBox" hidden></div>
+      </aside>
+
+      <section class="pos">
+        <div class="sql-head">
+          <h2 style="font-size:0.96rem">Recent Cloud Orders (SQL)</h2>
+          <span class="sql-rev" id="sqlRev">Sales: $0.00</span>
+        </div>
+        <div class="order-list" id="orderList">
+          <p style="color:#6b655c;font-size:.8rem">Loading orders from .NET 10 backend…</p>
+        </div>
+      </section>
+    </div>
   </main>
 
+  <script src="../../assets/cloud-api.js"></script>
   <script>
-    const MENU = [
+    const API_BASE = window.ORLANDO_CLOUD_API || 'http://127.0.0.1:5080';
+    let MENU = [
       { id: 1, cat: 'Starters', name: 'Guacamole & Warm Chips', price: 9.50, ic: '🥑', desc: 'Avocado, lime, cilantro, roasted jalapeno.' },
       { id: 2, cat: 'Starters', name: 'Crispy Yuca & Chicharrón', price: 11.00, ic: '🍟', desc: 'Golden cassava with house curtido & salsa.' },
       { id: 3, cat: 'Mains', name: 'Carne Asada Platter', price: 19.50, ic: '🥩', desc: 'Char-grilled steak, chimichurri, rice & plantains.' },
@@ -124,6 +161,8 @@
     let activeCat = 'All';
     let tipRate = 0.18;
     let payMethod = 'Card (Tap / Chip)';
+    let apiOnline = false;
+    let cloudOrders = [];
     const cart = new Map([[3, 1], [7, 1]]);
 
     const catTabs = document.getElementById('catTabs');
@@ -131,6 +170,23 @@
     const cartList = document.getElementById('cartList');
     const receiptBox = document.getElementById('receiptBox');
     const tableSel = document.getElementById('tableSel');
+    const apiBadge = document.getElementById('apiBadge');
+    const apiText = document.getElementById('apiText');
+    const orderList = document.getElementById('orderList');
+    const sqlRev = document.getElementById('sqlRev');
+
+    apiBadge.href = window.ORLANDO_API_DOCS || `${API_BASE}/swagger`;
+
+    function setApiStatus(online, label) {
+      apiOnline = online;
+      apiBadge.classList.toggle('live', online);
+      apiBadge.classList.toggle('offline', !online);
+      apiText.textContent = label;
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
 
     function renderMenu() {
       const cats = ['All', 'Starters', 'Mains', 'Drinks', 'Desserts'];
@@ -139,9 +195,9 @@
       menuGrid.innerHTML = list.map((m) => `
         <article class="dish">
           <div>
-            <div class="dish-top"><span class="dish-ic">${m.ic}</span><span class="dish-price">$${m.price.toFixed(2)}</span></div>
-            <h3>${m.name}</h3>
-            <p>${m.desc}</p>
+            <div class="dish-top"><span class="dish-ic">${m.ic}</span><span class="dish-price">$${Number(m.price).toFixed(2)}</span></div>
+            <h3>${escapeHtml(m.name)}</h3>
+            <p>${escapeHtml(m.desc)}</p>
           </div>
           <button type="button" class="add-btn" data-add="${m.id}">+ Add to Ticket</button>
         </article>`).join('');
@@ -157,7 +213,7 @@
           const item = MENU.find((m) => m.id === id);
           sub += item.price * qty;
           return `<div class="cart-item">
-            <div><strong>${item.name}</strong><div style="color:#6b655c;font-size:.75rem">$${(item.price * qty).toFixed(2)}</div></div>
+            <div><strong>${escapeHtml(item.name)}</strong><div style="color:#6b655c;font-size:.75rem">$${(item.price * qty).toFixed(2)}</div></div>
             <div class="qty-ctrl">
               <button type="button" data-dec="${id}">−</button>
               <span>${qty}</span>
@@ -174,6 +230,46 @@
       document.getElementById('tipVal').textContent = `$${tip.toFixed(2)}`;
       document.getElementById('totVal').textContent = `$${tot.toFixed(2)}`;
       document.getElementById('payBtn').disabled = cart.size === 0;
+    }
+
+    function renderOrders() {
+      const rev = cloudOrders.reduce((s, o) => s + Number(o.total), 0);
+      sqlRev.textContent = `Sales: $${rev.toFixed(2)}`;
+      if (!cloudOrders.length) {
+        orderList.innerHTML = '<p style="color:#6b655c;font-size:.8rem">No saved orders yet. Charge a ticket above!</p>';
+        return;
+      }
+      orderList.innerHTML = cloudOrders.map((o) => `
+        <div class="order-row">
+          <div>
+            <strong>${escapeHtml(o.referenceCode)}</strong> · ${escapeHtml(o.tableName)}
+            <div style="color:#6b655c;font-size:.74rem">${o.items?.length || 0} item(s) · ${escapeHtml(o.paymentMethod)}</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <strong style="color:#15803d">$${Number(o.total).toFixed(2)}</strong>
+            <button type="button" class="void-btn" data-void="${o.id}" title="Void order">✕</button>
+          </div>
+        </div>`).join('');
+    }
+
+    async function syncBackend() {
+      try {
+        const [menuRes, ordersRes] = await Promise.all([
+          fetch(`${API_BASE}/api/restaurant/menu`, { signal: AbortSignal.timeout(8000) }),
+          fetch(`${API_BASE}/api/restaurant/orders`, { signal: AbortSignal.timeout(8000) }),
+        ]);
+        if (!menuRes.ok || !ordersRes.ok) throw new Error('API unavailable');
+        MENU = await menuRes.json();
+        const orderData = await ordersRes.json();
+        cloudOrders = orderData.orders || [];
+        const isAzure = API_BASE.includes('azurewebsites.net');
+        setApiStatus(true, isAzure ? 'Azure .NET 10 API · Live SQL' : 'Local .NET 10 API · Live SQL');
+      } catch {
+        setApiStatus(false, 'Offline Demo Mode (local fallback)');
+      }
+      renderMenu();
+      renderCart();
+      renderOrders();
     }
 
     catTabs.addEventListener('click', (e) => { const b = e.target.closest('[data-cat]'); if (b) { activeCat = b.dataset.cat; renderMenu(); } });
@@ -208,17 +304,55 @@
     });
     tableSel.addEventListener('change', renderCart);
 
-    document.getElementById('payBtn').addEventListener('click', () => {
+    orderList.addEventListener('click', async (e) => {
+      const v = e.target.closest('[data-void]');
+      if (!v) return;
+      const id = Number(v.dataset.void);
+      if (apiOnline) {
+        try { await fetch(`${API_BASE}/api/restaurant/orders/${id}`, { method: 'DELETE' }); } catch {}
+      }
+      cloudOrders = cloudOrders.filter((o) => o.id !== id);
+      renderOrders();
+    });
+
+    document.getElementById('payBtn').addEventListener('click', async () => {
+      const btn = document.getElementById('payBtn');
+      const items = [...cart.entries()].map(([menuItemId, quantity]) => ({ menuItemId, quantity }));
+      btn.disabled = true;
+
+      try {
+        if (apiOnline) {
+          const res = await fetch(`${API_BASE}/api/restaurant/orders`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              tableName: tableSel.value,
+              paymentMethod: payMethod,
+              tipRate,
+              items,
+            }),
+          });
+          if (!res.ok) throw new Error('Order failed');
+          const saved = await res.json();
+          cloudOrders.unshift(saved);
+          receiptBox.innerHTML = `<strong>Payment Approved &amp; Saved to SQL · ${escapeHtml(saved.referenceCode)}</strong><br>${escapeHtml(saved.tableName)} · ${escapeHtml(saved.paymentMethod)}<br>Server-Verified Total: <strong>$${Number(saved.total).toFixed(2)}</strong> (Tax $${Number(saved.tax).toFixed(2)} + Tip $${Number(saved.tipAmount).toFixed(2)}).`;
+          receiptBox.hidden = false;
+          cart.clear();
+          renderCart();
+          renderOrders();
+          return;
+        }
+      } catch {}
+
       const total = document.getElementById('totVal').textContent;
       const ref = 'POS-' + Math.floor(10000 + Math.random() * 90000);
-      receiptBox.innerHTML = `<strong>Payment Approved · ${ref}</strong><br>${tableSel.value} · Method: ${payMethod}<br>Total Charged: <strong>${total}</strong> · Sent to Kitchen Display.`;
+      receiptBox.innerHTML = `<strong>Payment Approved (Offline Mode) · ${ref}</strong><br>${escapeHtml(tableSel.value)} · Method: ${escapeHtml(payMethod)}<br>Total Charged: <strong>${total}</strong>.`;
       receiptBox.hidden = false;
       cart.clear();
       renderCart();
     });
 
-    renderMenu();
-    renderCart();
+    syncBackend();
   </script>
 </body>
 </html>

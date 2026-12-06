@@ -9,4 +9,8 @@ promo/
 CHILAQUI.png
 android-dead-night-3d/
 android-guerreros-del-maiz/
+*.db
+*.db-shm
+*.db-wal
+
 

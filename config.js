@@ -1509,42 +1509,42 @@ window.PORTFOLIO_CONFIG = {
     "liveUrl": "./projects/restaurant-pos/index.html",
     "githubUrl": "https://github.com/vivaseliezer/portfolio/tree/main/projects/restaurant-pos",
     "stack": [
-        "JavaScript (ES6+)",
-        "HTML5 / CSS3",
-        "POS Checkout",
-        "Tax & Tip Engine"
+        "C# (.NET 10 API)",
+        "Microsoft Azure",
+        "EF Core + SQL",
+        "JavaScript (ES6+)"
     ],
     "en": {
-        "tag": "business / restaurant pos",
-        "title": "Sabor & Brasa — Restaurant Menu & Payment POS",
-        "summary": "Live restaurant digital menu and point-of-sale register with category filters, table switcher, dynamic order ticket, 6% VA meals tax, tip selector (0–20%), and Card/Cash checkout receipts.",
-        "controls": "Pick a table · Add dishes · Choose tip % & payment method · Charge & print receipt",
-        "actionLabel": "Open Live POS",
-        "problem": "Restaurants need a fast, intuitive table-side menu and payment terminal that calculates taxes, tips, and kitchen tickets accurately.",
-        "solution": "Engineered a responsive JavaScript POS with category filtering, live Map-backed cart state, selectable tip gratuity, and instant approval receipts.",
+        "tag": "full-stack / azure .net 10 + sql",
+        "title": "Sabor & Brasa — Full-Stack Restaurant POS (.NET 10 + Azure)",
+        "summary": "Live full-stack restaurant POS backed by a C# (.NET 10) REST API + EF Core SQL database hosted on Microsoft Azure. Features server-verified 6% VA meals tax, tip gratuity, persisted order history, and Swagger docs.",
+        "controls": "Pick a table · Add dishes · Charge & persist order in live Azure SQL · View Swagger docs",
+        "actionLabel": "Open Live Full-Stack POS",
+        "problem": "Restaurants need a reliable table-side POS where prices, taxes, tips, and kitchen orders are verified and stored securely on a cloud backend.",
+        "solution": "Built a responsive JavaScript POS connected via CORS to a live C# .NET 10 Web API on Microsoft Azure with EF Core SQL persistence and server-side total validation.",
         "highlights": [
-            "Interactive menu across Starters, Mains, Drinks & Desserts with table selector",
-            "Automatic 6% Virginia meals tax + 0%/15%/18%/20% tip calculation",
-            "Card (Tap/Chip) & Cash checkout generating unique POS receipt references"
+            "Live C# (.NET 10) REST API + EF Core SQLite database hosted on Microsoft Azure",
+            "Server-side calculation of subtotal, 6% VA meals tax, tip (0–20%) & grand total",
+            "Real-time Recent Cloud Orders ledger with persisted SQL receipts & void support"
         ],
-        "codeSnippetTitle": "projects/restaurant-pos/index.html — Billing Calculation",
-        "codeSnippet": "const tax = sub * 0.06;\nconst tip = sub * tipRate;\nconst total = sub + tax + tip;"
+        "codeSnippetTitle": "backend/OrlandoVivas.CloudApi/Endpoints/RestaurantEndpoints.cs — Server Billing",
+        "codeSnippet": "var tax = Math.Round(subtotal * VaMealsTaxRate, 2);\nvar tipAmount = Math.Round(subtotal * req.TipRate, 2);\nvar total = Math.Round(subtotal + tax + tipAmount, 2);"
     },
     "es": {
-        "tag": "negocios / restaurante pos",
-        "title": "Sabor & Brasa — Menú de Restaurante y Cobro POS",
-        "summary": "Sistema en vivo de menú digital y punto de venta para restaurante: filtro por categorías, selector de mesa, ticket dinámico, impuesto 6%, propina (0–20%) y cobro con tarjeta o efectivo.",
-        "controls": "Elige mesa · Agrega platillos · Selecciona propina y método de pago · Cobra",
-        "actionLabel": "Abrir POS en Vivo",
-        "problem": "Los restaurantes necesitan una interfaz ágil para tomar órdenes por mesa y cobrar con cálculo exacto de impuestos y propinas.",
-        "solution": "Construí un POS interactivo en JavaScript con carrito en tiempo real, selector de propina, métodos de pago y recibo de aprobación.",
+        "tag": "full-stack / azure .net 10 + sql",
+        "title": "Sabor & Brasa — Restaurante POS Full-Stack (.NET 10 + Azure)",
+        "summary": "Sistema Full-Stack en vivo conectado a una API REST en C# (.NET 10) + base de datos SQL (EF Core) en Microsoft Azure: menú dinámico, cálculo de impuesto 6% y propinas verificado en servidor e historial real en SQL.",
+        "controls": "Elige mesa · Agrega platillos · Cobra y guarda en SQL de Azure · Ver Swagger",
+        "actionLabel": "Abrir POS Full-Stack",
+        "problem": "Los restaurantes necesitan un punto de venta donde precios, impuestos, propinas y órdenes se validen y guarden en un backend real en la nube.",
+        "solution": "Conecté el frontend POS a una API real en C# .NET 10 desplegada en Microsoft Azure con persistencia SQL (EF Core) y validación de totales en el servidor.",
         "highlights": [
-            "Menú filtrable (Entradas, Platos Fuertes, Bebidas y Postres) con selector de mesa",
-            "Cálculo automático de impuesto 6% y propina seleccionable (0% a 20%)",
-            "Cobro por Tarjeta o Efectivo con número de referencia para cocina"
+            "API REST real en C# (.NET 10) + SQL (EF Core) desplegada en Microsoft Azure",
+            "Cálculo en servidor de subtotal, impuesto 6%, propina (0–20%) y total final",
+            "Historial en vivo de órdenes guardadas en SQL con recibos y anulación"
         ],
-        "codeSnippetTitle": "projects/restaurant-pos/index.html — Cálculo de Cuenta",
-        "codeSnippet": "const tax = sub * 0.06;\nconst tip = sub * tipRate;\nconst total = sub + tax + tip;"
+        "codeSnippetTitle": "backend/OrlandoVivas.CloudApi/Endpoints/RestaurantEndpoints.cs — Cobro en Servidor",
+        "codeSnippet": "var tax = Math.Round(subtotal * VaMealsTaxRate, 2);\nvar tipAmount = Math.Round(subtotal * req.TipRate, 2);\nvar total = Math.Round(subtotal + tax + tipAmount, 2);"
     }
 },
 {
@@ -1555,42 +1555,42 @@ window.PORTFOLIO_CONFIG = {
     "liveUrl": "./projects/clinic-dashboard/index.html",
     "githubUrl": "https://github.com/vivaseliezer/portfolio/tree/main/projects/clinic-dashboard",
     "stack": [
-        "JavaScript (ES6+)",
-        "Clinic Dashboard",
-        "Scheduling",
-        "Co-Pay Billing"
+        "C# (.NET 10 API)",
+        "Microsoft Azure",
+        "EF Core + SQL",
+        "JavaScript (ES6+)"
     ],
     "en": {
-        "tag": "business / healthcare dashboard",
-        "title": "MedCare Clinic — Appointments & Co-Pay Dashboard",
-        "summary": "Interactive medical clinic operations dashboard with live KPI cards, doctor specialty filters, patient check-in workflow (Scheduled -> Checked-In -> Completed), new-appointment booking, and co-pay collection.",
-        "controls": "Filter by doctor · Check patients in · Collect co-pays · Book a new appointment",
-        "actionLabel": "Open Clinic Dashboard",
-        "problem": "Medical front desks need real-time visibility over doctor schedules, waiting patients, and collected co-pays without page reloads.",
-        "solution": "Created a clean reactive clinic dashboard updating KPI metrics, visit statuses, and co-pay totals instantaneously on every front-desk action.",
+        "tag": "full-stack / azure .net 10 + sql",
+        "title": "MedCare Clinic — Full-Stack Scheduling Dashboard (.NET 10 + Azure)",
+        "summary": "Live full-stack healthcare operations dashboard backed by a C# (.NET 10) REST API + EF Core SQL database hosted on Microsoft Azure. Persists patient bookings, check-in workflow, co-pay payments, and deletes across devices.",
+        "controls": "Filter by doctor · Check patients in · Collect co-pays · Book & persist in Azure SQL",
+        "actionLabel": "Open Live Full-Stack Clinic",
+        "problem": "Medical front desks need real-time, persistent visibility over doctor schedules, waiting patients, and collected co-pays synced across workstations.",
+        "solution": "Engineered a reactive clinic frontend powered by a live C# .NET 10 Minimal API + EF Core SQL database on Microsoft Azure with full CRUD endpoints and Swagger UI.",
         "highlights": [
-            "Live KPI cards: Today's Visits, Waiting Room, Completed & Co-Pays Collected",
-            "One-click patient status workflow and instant co-pay payment toggle",
-            "Book new appointments directly into the live filtered doctor schedule"
+            "Live C# (.NET 10) REST API (GET, POST, PATCH, DELETE) deployed on Microsoft Azure",
+            "Persisted SQL database syncing patient check-ins, co-pay status & new bookings across devices",
+            "Live Azure API health badge with one-click Swagger / OpenAPI explorer"
         ],
-        "codeSnippetTitle": "projects/clinic-dashboard/index.html — Live Co-Pay KPI",
-        "codeSnippet": "const rev = appointments.filter(a => a.paid).reduce((sum, a) => sum + a.copay, 0);"
+        "codeSnippetTitle": "backend/OrlandoVivas.CloudApi/Endpoints/ClinicEndpoints.cs — Advance Status",
+        "codeSnippet": "appt.Status = appt.Status switch {\n  \"Scheduled\" => \"CheckedIn\",\n  \"CheckedIn\" => \"Completed\",\n  _ => appt.Status\n};\nawait db.SaveChangesAsync();"
     },
     "es": {
-        "tag": "negocios / dashboard clínica",
-        "title": "MedCare Clinic — Dashboard de Clínica y Agenda de Citas",
-        "summary": "Dashboard médico interactivo con indicadores en vivo, filtro por especialista, flujo de check-in de pacientes, formulario para agendar nuevas citas y cobro de copagos.",
-        "controls": "Filtra por doctor · Haz check-in · Cobra copagos · Agenda nueva cita",
-        "actionLabel": "Abrir Dashboard",
-        "problem": "Las clínicas necesitan controlar agenda por doctor, sala de espera y cobro de copagos desde una sola pantalla en tiempo real.",
-        "solution": "Desarrollé un panel interactivo que actualiza métricas, estados de consulta y caja de copagos al instante.",
+        "tag": "full-stack / azure .net 10 + sql",
+        "title": "MedCare Clinic — Clínica Full-Stack (.NET 10 + Azure SQL)",
+        "summary": "Dashboard médico Full-Stack en vivo respaldado por una API REST en C# (.NET 10) + base de datos SQL (EF Core) en Microsoft Azure. Guarda citas, check-in y copagos entre celular y computadora.",
+        "controls": "Filtra por doctor · Haz check-in · Cobra copagos · Agenda cita real en Azure SQL",
+        "actionLabel": "Abrir Clínica Full-Stack",
+        "problem": "Las clínicas necesitan controlar agenda por doctor, sala de espera y cobro de copagos guardados de forma persistente en la nube.",
+        "solution": "Desarrollé el frontend conectado a una API real en C# .NET 10 + EF Core SQL en Microsoft Azure con endpoints CRUD completos y documentación Swagger.",
         "highlights": [
-            "Indicadores en vivo: Citas del día, En Espera, Completadas y Copagos Cobrados",
-            "Flujo en 1 clic: Programada -> Check-In -> Completada + cobro de copago",
-            "Formulario para agendar citas nuevas en el horario de cada doctor"
+            "API REST real en C# (.NET 10) (GET, POST, PATCH, DELETE) en Microsoft Azure",
+            "Persistencia real en SQL sincronizada entre tu celular y tu computadora",
+            "Indicador en vivo de conexión a Azure con acceso directo a Swagger / OpenAPI"
         ],
-        "codeSnippetTitle": "projects/clinic-dashboard/index.html — Cálculo de Copagos",
-        "codeSnippet": "const rev = appointments.filter(a => a.paid).reduce((sum, a) => sum + a.copay, 0);"
+        "codeSnippetTitle": "backend/OrlandoVivas.CloudApi/Endpoints/ClinicEndpoints.cs — Avanzar Estado",
+        "codeSnippet": "appt.Status = appt.Status switch {\n  \"Scheduled\" => \"CheckedIn\",\n  \"CheckedIn\" => \"Completed\",\n  _ => appt.Status\n};\nawait db.SaveChangesAsync();"
     }
 },
 {
