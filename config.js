@@ -9,12 +9,12 @@ window.PORTFOLIO_CONFIG = {
   fullName: "Orlando Vivas",
   brandTag: "Orlando Vivas",
   location: {
-    en: "Alexandria, VA — Open to On-site, Hybrid & Remote",
-    es: "Alexandria, VA — Presencial, Híbrido y Remoto",
+    en: "Remote & Worldwide — Available for Projects",
+    es: "Remoto y Global — Disponible para Proyectos",
   },
   availability: {
-    en: "ALEXANDRIA, VA · OPEN TO JUNIOR SOFTWARE ROLES",
-    es: "ALEXANDRIA, VA · DISPONIBLE PARA ROLES JUNIOR",
+    en: "FULL-STACK & CLOUD · OPEN TO REMOTE & FREELANCE",
+    es: "FULL-STACK Y NUBE · DISPONIBLE REMOTO Y FREELANCE",
   },
 
   links: {
