@@ -31,6 +31,8 @@ builder.Services.AddCors(options =>
         policy
             .WithOrigins(
                 "https://orlandovivas.netlify.app",
+                "https://vivaseliezer.github.io",
+                "https://orlandovivas.pages.dev",
                 "http://localhost:8765",
                 "http://127.0.0.1:8765",
                 "http://localhost:5500",
